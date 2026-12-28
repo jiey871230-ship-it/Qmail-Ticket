@@ -15,10 +15,9 @@ def pdf_to_text(pdf_bytes: bytes) -> str:
         return ""
 
 
-def pdf_to_jpg_bytes(pdf_bytes: bytes, dpi: int = 150) -> bytes:
-    """将 PDF 第一页转为 JPG bytes。"""
+def pdf_to_jpg(pdf_bytes: bytes, jpg_path: str, dpi: int = 200) -> None:
+    """将 PDF 第一页转为 JPG。"""
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     pix = doc[0].get_pixmap(dpi=dpi)
-    jpg_bytes = pix.tobytes("jpeg")
+    pix.save(jpg_path)
     doc.close()
-    return jpg_bytes

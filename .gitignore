@@ -4,6 +4,7 @@ __pycache__/
 *.bak
 output/
 local_output/
+test_files/
 node_modules/
 miniprogram/miniprogram_npm/
 miniprogram/project.private.config.json

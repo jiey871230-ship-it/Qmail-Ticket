@@ -17,7 +17,7 @@ import fitz
 from PIL import Image
 
 from sources.imap import ImapSource
-from parsers import get_parser
+from parsers import get_parser, deduplicate_and_assign_names
 
 
 def main(event, context):
@@ -27,6 +27,8 @@ def main(event, context):
     to_address = event['toAddress']
     start_date = _parse_date(event.get('startDate'))
     end_date = _parse_date(event.get('endDate'))
+    if end_date:
+        end_date = end_date.replace(hour=23, minute=59, second=59)
 
     t0 = time.time()
 
@@ -42,23 +44,29 @@ def main(event, context):
 
         t1 = time.time()
 
-        # [2] 解析邮件，生成文件
-        all_tickets = []
-        all_jpgs = []    # [(name, bytes)]
-
+        # [2] 解析邮件，去重并生成文件
+        raw_results = []
         for raw in raw_emails:
             parser = get_parser(raw)
             if not parser:
                 continue
-            results = parser.parse(raw)
-            if not results:
+            try:
+                results = parser.parse(raw)
+            except Exception:
                 continue
-            for pdf_bytes, pdf_name, tickets in results:
-                jpg_bytes = _pdf_to_jpg_bytes(pdf_bytes, dpi=150)
-                jpg_name = pdf_name.replace('.pdf', '.jpg')
-                all_jpgs.append((jpg_name, jpg_bytes))
-                for t in tickets:
-                    all_tickets.append(t)
+            if results:
+                raw_results.extend(results)
+
+        deduped = deduplicate_and_assign_names(raw_results)
+        all_tickets = []
+        all_jpgs = []    # [(name, bytes)]
+
+        for pdf_bytes, pdf_name, tickets in deduped:
+            jpg_bytes = _pdf_to_jpg_bytes(pdf_bytes, dpi=200)
+            jpg_name = pdf_name.replace('.pdf', '.jpg')
+            all_jpgs.append((jpg_name, jpg_bytes))
+            for t in tickets:
+                all_tickets.append(t)
 
         t2 = time.time()
 
@@ -154,8 +162,11 @@ def _generate_print_pdf(jpgs, tickets):
             batch = ticket_list[i:i + per_page]
 
             for j, t in enumerate(batch):
-                suffix = "-机票" if t.ticket_type == '飞机' else ""
-                jpg_name = t.travel_date + '-' + t.route.replace('/', '-') + suffix + '.jpg'
+                if t.file_stem:
+                    jpg_name = f"{t.file_stem}.jpg"
+                else:
+                    suffix = "-机票" if t.ticket_type == '飞机' else ""
+                    jpg_name = t.travel_date + '-' + t.route.replace('/', '-') + suffix + '.jpg'
                 jpg_data = jpg_map.get(jpg_name)
                 if not jpg_data:
                     continue

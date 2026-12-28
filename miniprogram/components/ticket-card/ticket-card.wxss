@@ -59,3 +59,29 @@
   font-weight: 700;
   color: #ff4d4f;
 }
+
+.card-review {
+  border-left: 8rpx solid #fa8c16;
+}
+
+.ticket-badges {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.badge-review {
+  font-size: 22rpx;
+  color: #d46b08;
+  background-color: #fff7e6;
+  border: 1rpx solid #ffd591;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+}
+
+.ticket-note {
+  display: block;
+  font-size: 22rpx;
+  color: #d46b08;
+  margin-top: 6rpx;
+}

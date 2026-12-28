@@ -34,6 +34,8 @@ class PrintPdfWriter(OutputWriter):
         )
 
         def get_jpg_path(t):
+            if t.file_stem:
+                return os.path.join(output_dir, f"{t.file_stem}.jpg")
             suffix = "-机票" if t.ticket_type == '飞机' else ""
             return os.path.join(output_dir, f"{t.travel_date}-{t.route}{suffix}.jpg")
 

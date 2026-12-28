@@ -1,14 +1,18 @@
-<view class="ticket-card">
+<view class="ticket-card {{ticket.status === 'needs_review' ? 'card-review' : ''}}">
   <view class="ticket-header">
-    <text class="ticket-date">{{ticket.travelDate}}</text>
-    <text class="ticket-type {{ticket.ticketType === '火车' ? 'type-train' : 'type-plane'}}">
-      {{ticket.ticketType === '火车' ? '🚄' : '✈️'}} {{ticket.carrier}}
-    </text>
+    <text class="ticket-date">{{ticket.travelDate || '日期未识别'}}</text>
+    <view class="ticket-badges">
+      <text wx:if="{{ticket.status === 'needs_review'}}" class="badge-review">待核对</text>
+      <text class="ticket-type {{ticket.ticketType === '火车' ? 'type-train' : 'type-plane'}}">
+        {{ticket.ticketType === '火车' ? '🚄' : '✈️'}} {{ticket.carrier}}
+      </text>
+    </view>
   </view>
   <view class="ticket-body">
     <view class="ticket-route">
       <text class="route-text">{{ticket.route}}</text>
       <text class="ticket-vehicle">{{ticket.vehicle}}</text>
+      <text wx:if="{{ticket.note}}" class="ticket-note">{{ticket.note}}</text>
     </view>
     <text class="ticket-amount">¥{{ticket.amount}}</text>
   </view>

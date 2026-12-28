@@ -4,7 +4,7 @@ import sys
 from datetime import datetime
 
 from qmail_ticket.sources import get_source
-from qmail_ticket.parsers import get_parser
+from qmail_ticket.parsers import get_parser, deduplicate_and_assign_names
 from qmail_ticket.outputs import WRITERS
 
 # 项目根目录
@@ -131,23 +131,30 @@ def main():
 
     # [2] 解析票面
     print(f"\n[2/4] 解析票面...")
-    all_tickets = []
-    pdf_data_list = []
+    raw_results = []
 
     for raw in raw_emails:
         parser = get_parser(raw)
         if not parser:
             continue
         results = parser.parse(raw)
-        if not results:
-            continue
-        for pdf_bytes, pdf_name, tickets in results:
-            all_tickets.extend(tickets)
-            pdf_data_list.append((pdf_bytes, pdf_name))
-            tag = "机票" if "机票" in pdf_name else "火车"
-            print(f"  [{tag}] {pdf_name}")
+        if results:
+            raw_results.extend(results)
 
-    print(f"  成功解析: {len(all_tickets)} 张票据")
+    deduped_results = deduplicate_and_assign_names(raw_results)
+    all_tickets = []
+    pdf_data_list = []
+
+    for pdf_bytes, pdf_name, tickets in deduped_results:
+        all_tickets.extend(tickets)
+        pdf_data_list.append((pdf_bytes, pdf_name))
+        tag = "机票" if tickets[0].ticket_type == "飞机" else "火车"
+        review_mark = " [待核对]" if any(t.status == "needs_review" for t in tickets) else ""
+        src_mark = f" ({tickets[0].parse_source})" if tickets[0].parse_source else ""
+        print(f"  [{tag}] {pdf_name}{src_mark}{review_mark}")
+
+    review_cnt = sum(1 for t in all_tickets if t.status == "needs_review")
+    print(f"  成功解析: {len(all_tickets)} 张票据（待核对 {review_cnt} 张）")
     if not all_tickets:
         print("  没有可提取的附件，退出。")
         return

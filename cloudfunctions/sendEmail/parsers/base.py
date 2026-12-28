@@ -10,5 +10,5 @@ class TicketParser(ABC):
         """判断是否能解析此邮件"""
 
     @abstractmethod
-    def parse(self, raw_email: RawEmail) -> list:
+    def parse(self, raw_email: RawEmail) -> list[tuple[bytes, str, list[Ticket]]]:
         """解析邮件，返回 [(pdf_bytes, pdf_name, [ticket, ...]), ...]"""

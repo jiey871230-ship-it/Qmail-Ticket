@@ -18,12 +18,20 @@ async function fetchTickets({ email, code, startDate, endDate }) {
 
   if (!result.tickets || result.tickets.length === 0) {
     _ticketCache = []
-    return { tickets: [], summary: { count: 0, totalAmount: 0 } }
+    return {
+      tickets: [],
+      summary: { count: 0, totalAmount: 0, needsReviewCount: 0 },
+      diagnostics: result.diagnostics || null,
+    }
   }
 
   _ticketCache = result.tickets
 
-  return { tickets: result.tickets, summary: result.summary }
+  return {
+    tickets: result.tickets,
+    summary: result.summary,
+    diagnostics: result.diagnostics || null,
+  }
 }
 
 /**
@@ -39,7 +47,7 @@ async function sendEmail({ email, code, toAddress, startDate, endDate }) {
 
 async function getAllTickets() {
   if (_ticketCache) {
-    return [..._ticketCache].sort((a, b) => a.travelDate.localeCompare(b.travelDate))
+    return [..._ticketCache].sort((a, b) => (a.travelDate || '').localeCompare(b.travelDate || ''))
   }
   // 无缓存时从数据库读（历史数据兜底）
   const { data } = await db.collection('tickets')

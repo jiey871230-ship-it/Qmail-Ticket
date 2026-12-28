@@ -30,13 +30,17 @@ Page({
   _groupByMonth(tickets) {
     const map = {}
     tickets.forEach(t => {
-      const month = t.travelDate.substring(0, 7)
-      if (!map[month]) {
-        map[month] = { month: `${month.substring(0, 4)}年${month.substring(5, 7)}月`, tickets: [] }
+      const hasValidDate = t.travelDate && t.travelDate.length >= 7
+      const key = hasValidDate ? t.travelDate.substring(0, 7) : '0000-00'
+      const label = hasValidDate
+        ? `${key.substring(0, 4)}年${key.substring(5, 7)}月`
+        : '待核对票据'
+      if (!map[key]) {
+        map[key] = { key, month: label, tickets: [] }
       }
-      map[month].tickets.push(t)
+      map[key].tickets.push(t)
     })
-    return Object.values(map).sort((a, b) => a.month.localeCompare(b.month))
+    return Object.values(map).sort((a, b) => a.key.localeCompare(b.key))
   },
 
   goExport() { wx.switchTab({ url: '/pages/export/export' }) },

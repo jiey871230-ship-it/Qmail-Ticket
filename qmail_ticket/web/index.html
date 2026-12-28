@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>车票管家 · Qmail Ticket</title>
+<style>
+:root {
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.76);
+  --surface-subtle: #FBFBFD;
+  --text: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #86868B;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.12);
+
+  --blue: #0071E3;
+  --blue-soft: rgba(0, 113, 227, 0.09);
+  --purple: #5856D6;
+  --purple-soft: rgba(88, 86, 214, 0.09);
+  --green: #16A34A;
+  --green-soft: rgba(22, 163, 74, 0.10);
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --red: #DC2626;
+  --red-soft: rgba(220, 38, 38, 0.09);
+
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 30px 90px rgba(0, 0, 0, 0.22);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ── App Shell ── */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(0, 113, 227, 0.06), transparent 60%),
+    radial-gradient(700px 420px at 20% 110%, rgba(88, 86, 214, 0.05), transparent 60%),
+    var(--bg);
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: var(--surface-glass);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 18px;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #0071E3, #5856D6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary-cta {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #0A7CFF 0%, #0066CC 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-primary-cta:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-primary-cta:active { transform: translateY(0); }
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 10px 6px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-item.active .nav-badge {
+  background: rgba(0, 113, 227, 0.15);
+  color: var(--blue);
+}
+
+.history-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+.history-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.history-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 6px;
+}
+
+.history-header-row .nav-section-label {
+  padding: 0;
+}
+
+.btn-clear-history {
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-clear-history:hover {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.history-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.history-item:hover .history-del-btn { opacity: 1; }
+.history-del-btn:hover { color: var(--red); background: var(--red-soft); }
+
+.history-item:hover { background: rgba(0, 0, 0, 0.035); }
+
+.history-item.active {
+  background: #fff;
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.history-amt {
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.history-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.sidebar-footer {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.status-dot.connected {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+/* ── Main Content ── */
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 34px 48px;
+}
+
+.view { display: none; max-width: 1200px; margin: 0 auto; }
+.view.active { display: block; animation: fadeIn 0.2s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+/* ── Bento KPI Grid ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 124px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0 10px;
+  color: var(--text);
+}
+
+.kpi-value .currency {
+  font-size: 20px;
+  font-weight: 600;
+  margin-right: 2px;
+  color: var(--text-secondary);
+}
+
+.ratio-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #ECEEF2;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.ratio-train { background: var(--blue); transition: width 0.4s ease; }
+.ratio-flight { background: var(--purple); transition: width 0.4s ease; }
+
+.kpi-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.dot-inline {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill-blue { background: var(--blue-soft); color: var(--blue); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); }
+.pill-green { background: var(--green-soft); color: var(--green); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); cursor: pointer; }
+.pill-gray { background: rgba(0, 0, 0, 0.05); color: var(--text-secondary); }
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-soft {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn-soft:hover {
+  background: #fff;
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.btn-soft:active { transform: scale(0.98); }
+.btn-soft.primary { background: var(--blue-soft); color: var(--blue); border-color: rgba(0, 113, 227, 0.18); }
+.btn-soft.primary:hover { background: rgba(0, 113, 227, 0.15); }
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.segmented {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.055);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.seg-btn.active {
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  width: 220px;
+  padding: 7px 12px 7px 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2386868B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+
+/* ── Month Group ── */
+.month-group { margin-bottom: 24px; }
+
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.month-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.month-subtotal {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Boarding Pass / Ticket Card Aesthetics ── */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+  gap: 14px;
+}
+
+.ticket-pass {
+  position: relative;
+  display: flex;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ticket-pass:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+
+.ticket-pass::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--blue);
+}
+
+.ticket-pass.is-flight::before { background: var(--purple); }
+.ticket-pass.is-review::before { background: var(--amber); }
+.ticket-pass.is-review { border-color: rgba(217, 119, 6, 0.35); background: #FFFDF9; }
+
+.pass-main {
+  flex: 1;
+  padding: 16px 18px 15px 20px;
+  min-width: 0;
+}
+
+.pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pass-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pass-route-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.station-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 112px;
+}
+
+.route-connector {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.carrier-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.02em;
+}
+
+.ticket-pass.is-flight .carrier-code { color: var(--purple); }
+.ticket-pass.is-review .carrier-code { color: var(--amber); }
+
+.route-line {
+  width: 100%;
+  height: 1px;
+  border-top: 1.5px dashed rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+.route-line::before, .route-line::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.ticket-pass.is-flight .route-line::before,
+.ticket-pass.is-flight .route-line::after { background: var(--purple); }
+.ticket-pass.is-review .route-line::before,
+.ticket-pass.is-review .route-line::after { background: var(--amber); }
+
+.route-line::before { left: 0; }
+.route-line::after { right: 0; }
+
+.pass-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* ── Ticket Stub (Right Tear-off Section with Notches) ── */
+.pass-stub {
+  width: 126px;
+  flex-shrink: 0;
+  border-left: 1.5px dashed rgba(0, 0, 0, 0.11);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.35), rgba(245, 245, 247, 0.72));
+}
+
+.pass-stub::before, .pass-stub::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.pass-stub::before { top: -8px; }
+.pass-stub::after { bottom: -8px; }
+
+.stub-amount {
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.stub-amount .yen {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-right: 1px;
+}
+
+.stub-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover { color: var(--blue); border-color: rgba(0, 113, 227, 0.3); }
+.icon-btn.danger:hover { color: var(--red); border-color: rgba(220, 38, 38, 0.3); background: var(--red-soft); }
+
+/* ── Financial Table View ── */
+.table-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+tbody tr { cursor: pointer; transition: background 0.12s; }
+tbody tr:hover { background: rgba(0, 113, 227, 0.03); }
+tbody tr:last-child td { border-bottom: none; }
+
+.num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ── Fetch Center Form ── */
+.panel-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  padding: 28px 30px;
+}
+
+.fetch-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 7px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 14px;
+  color: var(--text);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.form-input:focus {
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.12);
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.preset-chip {
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.preset-chip:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.info-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ── Export Center ── */
+.export-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+}
+
+.download-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.file-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.file-pdf { background: var(--red-soft); color: var(--red); }
+.file-csv { background: var(--green-soft); color: var(--green); }
+.file-zip { background: var(--blue-soft); color: var(--blue); }
+
+.download-info { flex: 1; min-width: 0; }
+.download-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.download-desc { font-size: 12px; color: var(--text-secondary); }
+
+/* ── Preview & Review Modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 28px;
+}
+
+.modal-backdrop.open { display: flex; animation: fadeIn 0.16s ease; }
+
+.modal-window {
+  width: min(1040px, 100%);
+  max-height: 88vh;
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title { font-size: 16px; font-weight: 700; }
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.preview-pane {
+  background: #ECEEF2;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  position: relative;
+}
+
+.preview-pane img {
+  max-width: 100%;
+  max-height: 68vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+.edit-pane {
+  padding: 22px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Empty State & Loading ── */
+.empty-state {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-strong);
+  padding: 64px 28px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.empty-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.empty-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(245, 245, 247, 0.78);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.loading-overlay.open { display: flex; }
+
+.loading-card {
+  background: #fff;
+  padding: 30px 38px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+  min-width: 320px;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(0, 113, 227, 0.16);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  margin: 0 auto 14px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  background: rgba(29, 29, 31, 0.92);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 1500;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1024px) {
+  .kpi-grid, .fetch-layout, .export-grid, .modal-body { grid-template-columns: 1fr; }
+  .ticket-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Frosted Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+          <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">车票管家</div>
+        <div class="brand-sub">Qmail Ticket</div>
+      </div>
+    </div>
+
+    <button class="btn-primary-cta" onclick="switchView('fetch')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      新建发票提取
+    </button>
+
+    <div>
+      <div class="nav-section-label">工作区</div>
+      <div class="nav-list">
+        <button class="nav-item active" data-view="workspace" onclick="switchView('workspace')">
+          <span>🎫</span> 票据工作台
+          <span class="nav-badge" id="navTicketCount">0</span>
+        </button>
+        <button class="nav-item" data-view="fetch" onclick="switchView('fetch')">
+          <span>📥</span> 邮件提取中心
+        </button>
+        <button class="nav-item" data-view="export" onclick="switchView('export')">
+          <span>📤</span> 导出与发送
+        </button>
+      </div>
+    </div>
+
+    <div class="history-box">
+      <div class="history-header-row">
+        <div class="nav-section-label">历史提取批次</div>
+        <button class="btn-clear-history" id="clearHistoryBtn" onclick="clearAllHistory()" title="清空所有本地历史文件">清空</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="status-dot" id="configDot"></span>
+      <span id="configStatusText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">未配置 QQ 邮箱</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main">
+    <!-- VIEW 1: WORKSPACE -->
+    <section class="view active" id="view-workspace">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">票据工作台</h1>
+          <p class="page-subtitle" id="workspaceSubtitle">支持 12306 · 携程 · 航司直发 · 多平台 XBRL/OFD 精准提取</p>
+        </div>
+        <div id="diagBadge"></div>
+      </div>
+
+      <!-- Bento KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>本次报销总额</span>
+            <span id="kpiDateRange" style="font-weight:500;"></span>
+          </div>
+          <div class="kpi-value"><span class="currency">¥</span><span id="kpiTotalAmount">0.00</span></div>
+          <div>
+            <div class="ratio-bar">
+              <div class="ratio-train" id="ratioTrain" style="width:50%"></div>
+              <div class="ratio-flight" id="ratioFlight" style="width:50%"></div>
+            </div>
+            <div class="kpi-meta">
+              <span><i class="dot-inline" style="background:var(--blue)"></i>火车 ¥<b id="kpiTrainAmt">0.00</b></span>
+              <span><i class="dot-inline" style="background:var(--purple)"></i>机票 ¥<b id="kpiFlightAmt">0.00</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>有效凭证数量</span><span class="pill pill-green" id="kpiXbrlPill" style="display:none;">XBRL 精准</span></div>
+          <div class="kpi-value"><span id="kpiTotalCount">0</span> <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">张</span></div>
+          <div class="kpi-meta">
+            <span class="pill pill-blue">🚄 高铁/火车 <span id="kpiTrainCnt">0</span></span>
+            <span class="pill pill-purple">✈️ 飞机 <span id="kpiFlightCnt">0</span></span>
+            <span class="pill pill-amber" id="kpiReviewPill" style="display:none;" onclick="setFilter('review')">⚠️ 待核对 <span id="kpiReviewCnt">0</span></span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>一键报销输出</span><span style="color:var(--text-tertiary);font-weight:500;" id="kpiTaskId"></span></div>
+          <div class="quick-actions">
+            <button class="btn-soft primary" onclick="downloadFile('print.pdf')">🖨️ 打印版 PDF</button>
+            <button class="btn-soft" onclick="downloadFile('csv')">📊 CSV 汇总表</button>
+            <button class="btn-soft" onclick="downloadFile('zip')">📦 打包 ZIP</button>
+            <button class="btn-soft" onclick="openFolder()">📂 打开文件夹</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & View Toolbar -->
+      <div class="toolbar">
+        <div class="segmented" id="filterSeg">
+          <button class="seg-btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+          <button class="seg-btn" data-filter="train" onclick="setFilter('train')">🚄 火车票</button>
+          <button class="seg-btn" data-filter="flight" onclick="setFilter('flight')">✈️ 机票</button>
+          <button class="seg-btn" data-filter="review" onclick="setFilter('review')">⚠️ 待核对</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="text" class="search-input" id="searchInput" placeholder="搜索城市、车次、航班..." oninput="renderTickets()" />
+          <div class="segmented">
+            <button class="seg-btn active" data-mode="cards" onclick="setDisplayMode('cards')">卡片</button>
+            <button class="seg-btn" data-mode="table" onclick="setDisplayMode('table')">明细表</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket List Container -->
+      <div id="ticketsContainer"></div>
+    </section>
+
+    <!-- VIEW 2: FETCH CENTER -->
+    <section class="view" id="view-fetch">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">邮件提取中心</h1>
+          <p class="page-subtitle">按收件日期扫描邮箱，自动识别 12306、携程及各大航司电子客票与行程单</p>
+        </div>
+      </div>
+
+      <div class="fetch-layout">
+        <div class="panel-card">
+          <div class="form-group">
+            <label class="form-label">邮件来源</label>
+            <div class="segmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
+              <button class="seg-btn active" id="srcBtnImap" onclick="setSource('imap')">📧 QQ 邮箱 IMAP</button>
+              <button class="seg-btn" id="srcBtnFoxmail" onclick="setSource('foxmail')">🦊 Foxmail 本地直读</button>
+            </div>
+          </div>
+
+          <div id="imapFields">
+            <div class="form-group">
+              <label class="form-label">QQ 邮箱地址</label>
+              <input class="form-input" id="fetchEmail" type="email" placeholder="example@qq.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">IMAP 授权码（非登录密码）</label>
+              <input class="form-input" id="fetchCode" type="password" placeholder="16 位 QQ 邮箱授权码" />
+            </div>
+          </div>
+
+          <div id="foxmailHint" style="display:none;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-size:13px;">
+            将直接扫描本机 Mac 上 Foxmail 已同步的本地邮件，无需输入密码和授权码。
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">收件日期范围</label>
+            <div class="preset-row">
+              <button class="preset-chip" onclick="applyDatePreset('thisMonth')">本月</button>
+              <button class="preset-chip" onclick="applyDatePreset('lastMonth')">上月</button>
+              <button class="preset-chip" onclick="applyDatePreset('last30')">近 30 天</button>
+              <button class="preset-chip" onclick="applyDatePreset('last90')">近 3 个月</button>
+            </div>
+            <div class="date-row">
+              <input class="form-input" id="fetchStart" type="date" />
+              <input class="form-input" id="fetchEnd" type="date" />
+            </div>
+          </div>
+
+          <button class="btn-primary-cta" style="padding:13px;font-size:15px;" onclick="startFetch()">
+            开始扫描并提取发票
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px;">智能解析能力</div>
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">⚡</div>
+              <div><b>官方 XBRL / OFD 优先</b><br>直读财政部标准铁路与航空电子客票 XML，哪怕纯图片型 PDF 也能精准拿金额和航班号。</div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🌐</div>
+              <div><b>多平台自动兼容</b><br>全面覆盖 12306、携程、航司直发、航旅纵横、同程、飞猪、去哪儿，支持 ZIP 批量发票。</div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🛡️</div>
+              <div><b>零静默丢弃 & 在线校对</b><br>遇到无文本且无 OFD 的疑难 PDF，自动保留原件并标为“待核对”，可对照高清原图一键修正。</div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🖨️</div>
+              <div><b>报销直出排版</b><br>自动按发票号去重，生成 A4 打印排版（高铁 2×4、机票 1×3）与财务 CSV 汇总表。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EXPORT & SEND -->
+    <section class="view" id="view-export">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">导出与邮件发送</h1>
+          <p class="page-subtitle">下载当前批次的报销套包，或一键打包发送到公司报销邮箱</p>
+        </div>
+      </div>
+
+      <div class="export-grid">
+        <div class="download-list">
+          <div class="download-item">
+            <div class="file-badge file-pdf">PDF</div>
+            <div class="download-info">
+              <div class="download-title">合并打印版 (print.pdf)</div>
+              <div class="download-desc">A4 高清排版：火车票每页 8 张（2×4），机票行程单每页 3 张（1×3）</div>
+            </div>
+            <button class="btn-soft primary" onclick="downloadFile('print.pdf')">下载</button>
+          </div>
+
+          <div class="download-item">
+            <div class="file-badge file-csv">CSV</div>
+            <div class="download-info">
+              <div class="download-title">财务明细汇总表 (ticket_summary.csv)</div>
+              <div class="download-desc">含日期、交通工具、车次/航班、起止站、金额与合计，Excel 直接打开不乱码</div>
+            </div>
+            <button class="btn-soft" onclick="downloadFile('csv')">下载</button>
+          </div>
+
+          <div class="download-item">
+            <div class="file-badge file-zip">ZIP</div>
+            <div class="download-info">
+              <div class="download-title">完整报销套包 (tickets.zip)</div>
+              <div class="download-desc">包含全部高清 JPG、原始 PDF、汇总 CSV 与合并打印版 print.pdf</div>
+            </div>
+            <button class="btn-soft" onclick="downloadFile('zip')">打包下载</button>
+          </div>
+
+          <div class="download-item">
+            <div class="file-badge" style="background:rgba(0,0,0,0.06);color:var(--text);">DIR</div>
+            <div class="download-info">
+              <div class="download-title">本地文件目录</div>
+              <div class="download-desc">直接在 macOS Finder 中查看本次提取的所有原始文件</div>
+            </div>
+            <button class="btn-soft" onclick="openFolder()">打开 Finder</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:14px;">一键发送到报销邮箱</div>
+          <div class="form-group">
+            <label class="form-label">发件 QQ 邮箱</label>
+            <input class="form-input" id="sendFromEmail" type="email" placeholder="example@qq.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">QQ 邮箱授权码</label>
+            <input class="form-input" id="sendFromCode" type="password" placeholder="授权码" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">收件邮箱（财务或个人邮箱）</label>
+            <input class="form-input" id="sendToEmail" type="email" placeholder="finance@company.com" />
+          </div>
+          <button class="btn-primary-cta" onclick="sendEmailNow()">
+            打包并发送邮件
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Preview & Edit Modal -->
+<div class="modal-backdrop" id="ticketModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="modal-title" id="modalTitle">票据预览与核对</span>
+        <span class="pill pill-green" id="modalSourceBadge"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="modalPdfLink" target="_blank" class="btn-soft" style="text-decoration:none;">查看原件 PDF</a>
+        <button class="icon-btn" onclick="closeModal()" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="preview-pane">
+        <img id="modalImg" alt="发票预览" />
+      </div>
+      <div class="edit-pane">
+        <div id="modalNoteBox" style="display:none;padding:10px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:500;"></div>
+        <div class="edit-grid">
+          <div>
+            <label class="form-label">乘车/乘机日期</label>
+            <input class="form-input" id="editDate" type="date" />
+          </div>
+          <div>
+            <label class="form-label">票据类型</label>
+            <select class="form-input" id="editType">
+              <option value="火车">火车</option>
+              <option value="飞机">飞机</option>
+            </select>
+          </div>
+        </div>
+        <div class="edit-grid">
+          <div>
+            <label class="form-label">车次 / 航班号</label>
+            <input class="form-input" id="editCarrier" type="text" placeholder="如 G8506 / CA4461" />
+          </div>
+          <div>
+            <label class="form-label">票价金额 (¥)</label>
+            <input class="form-input" id="editAmount" type="number" step="0.01" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label">发到站 / 航线</label>
+          <input class="form-input" id="editRoute" type="text" placeholder="如 成都东-重庆北" />
+        </div>
+        <div class="edit-grid">
+          <div>
+            <label class="form-label">席别 / 交通工具</label>
+            <input class="form-input" id="editVehicle" type="text" placeholder="如 二等座 / 飞机" />
+          </div>
+          <div>
+            <label class="form-label">报销项目</label>
+            <input class="form-input" id="editItem" type="text" placeholder="票价 / 机票 / 退票费" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-soft" style="color:var(--red);" onclick="deleteEditingTicket()">删除此票</button>
+          <button class="btn-primary-cta" style="flex:1;" onclick="saveEditingTicket()">保存修改并更新汇总</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px;" id="loadingTitle">正在扫描邮箱并解析发票...</div>
+    <div style="font-size:12.5px;color:var(--text-secondary);" id="loadingSub">优先提取 XBRL / OFD 官方结构化数据，请稍候</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const state = {
+  tasks: [],
+  currentTask: null,
+  filter: 'all',
+  displayMode: 'cards',
+  source: 'imap',
+  editingIdx: -1,
+};
+
+const SOURCE_LABELS = {
+  xbrl_pdf: 'XBRL 原生',
+  xbrl_ofd: 'OFD 结构化',
+  xbrl_xml: 'XML 结构化',
+  ofd_text: 'OFD 文本',
+  pdf_text: 'PDF 文本',
+  ocr: 'OCR 识别',
+  html: '正文回退',
+  fallback: '待核对',
+  legacy: '历史记录',
+};
+
+function fmtDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function showToast(msg, duration = 2600) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+}
+
+function setLoading(show, title = '正在扫描邮箱并解析发票...', sub = '优先提取 XBRL / OFD 官方结构化数据，请稍候') {
+  document.getElementById('loadingTitle').textContent = title;
+  document.getElementById('loadingSub').textContent = sub;
+  document.getElementById('loadingOverlay').classList.toggle('open', show);
+}
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`view-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === name);
+  });
+}
+
+function setSource(src) {
+  state.source = src;
+  document.getElementById('srcBtnImap').classList.toggle('active', src === 'imap');
+  document.getElementById('srcBtnFoxmail').classList.toggle('active', src === 'foxmail');
+  document.getElementById('imapFields').style.display = src === 'imap' ? 'block' : 'none';
+  document.getElementById('foxmailHint').style.display = src === 'foxmail' ? 'block' : 'none';
+}
+
+function applyDatePreset(preset) {
+  const now = new Date();
+  let start, end = new Date(now);
+  if (preset === 'thisMonth') {
+    start = new Date(now.getFullYear(), now.getMonth(), 1);
+  } else if (preset === 'lastMonth') {
+    start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    end = new Date(now.getFullYear(), now.getMonth(), 0);
+  } else if (preset === 'last30') {
+    start = new Date(now.getTime() - 30 * 86400000);
+  } else if (preset === 'last90') {
+    start = new Date(now.getTime() - 90 * 86400000);
+  }
+  document.getElementById('fetchStart').value = fmtDate(start);
+  document.getElementById('fetchEnd').value = fmtDate(end);
+}
+
+function setFilter(f) {
+  state.filter = f;
+  document.querySelectorAll('#filterSeg .seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === f);
+  });
+  renderTickets();
+}
+
+function setDisplayMode(mode) {
+  state.displayMode = mode;
+  document.querySelectorAll('[data-mode]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  renderTickets();
+}
+
+async function init() {
+  applyDatePreset('last30');
+  try {
+    const cfg = await fetch('/api/config').then(r => r.json());
+    if (cfg.email) {
+      document.getElementById('fetchEmail').value = cfg.email;
+      document.getElementById('sendFromEmail').value = cfg.email;
+      document.getElementById('sendToEmail').value = cfg.email;
+    }
+    if (cfg.code) {
+      document.getElementById('fetchCode').value = cfg.code;
+      document.getElementById('sendFromCode').value = cfg.code;
+    }
+    if (cfg.hasSaved) {
+      document.getElementById('configDot').classList.add('connected');
+      document.getElementById('configStatusText').textContent = cfg.email;
+    }
+  } catch (e) {}
+
+  await loadTasks(true);
+}
+
+async function loadTasks(selectFirst = false) {
+  try {
+    const res = await fetch('/api/tasks').then(r => r.json());
+    state.tasks = res.tasks || [];
+    renderHistory();
+    if (selectFirst && state.tasks.length > 0) {
+      await selectTask(state.tasks[0].taskId);
+    } else if (!state.currentTask) {
+      renderWorkspace();
+    }
+  } catch (e) {
+    renderWorkspace();
+  }
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyList');
+  const clearBtn = document.getElementById('clearHistoryBtn');
+  if (clearBtn) clearBtn.style.display = state.tasks.length ? 'inline-block' : 'none';
+  if (!state.tasks.length) {
+    el.innerHTML = `<div style="padding:10px;font-size:12px;color:var(--text-tertiary);">暂无历史提取记录</div>`;
+    return;
+  }
+  el.innerHTML = state.tasks.map(t => {
+    const active = state.currentTask && state.currentTask.taskId === t.taskId ? 'active' : '';
+    const range = (t.startDate && t.endDate) ? `${t.startDate.slice(5)} ~ ${t.endDate.slice(5)}` : t.createdAt;
+    return `
+      <div class="history-item ${active}" onclick="selectTask('${t.taskId}')">
+        <div class="history-top">
+          <span>${range}</span>
+          <span style="display:flex;align-items:center;gap:4px;">
+            <span class="history-amt">¥${t.summary.totalAmount.toFixed(2)}</span>
+            <button class="history-del-btn" title="删除此批次文件" onclick="event.stopPropagation();deleteHistoryTask('${t.taskId}')">✕</button>
+          </span>
+        </div>
+        <div class="history-meta">
+          <span>${t.summary.count} 张票据</span>
+          <span>#${t.taskId}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function fmtSize(bytes) {
+  if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+async function deleteHistoryTask(taskId) {
+  if (!confirm(`确定删除历史批次 #${taskId} 及其本地文件？此操作不可撤销。`)) return;
+  try {
+    const res = await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '删除失败');
+    if (state.currentTask && state.currentTask.taskId === taskId) {
+      state.currentTask = null;
+    }
+    await loadTasks(true);
+    if (!state.tasks.length) renderWorkspace();
+    showToast(`已删除批次 #${taskId}，释放 ${fmtSize(data.freedBytes)}`);
+  } catch (e) {
+    showToast('删除失败：' + e.message);
+  }
+}
+
+async function clearAllHistory() {
+  if (!state.tasks.length) return;
+  if (!confirm(`确定清空全部 ${state.tasks.length} 个历史批次及 local_output 下的所有文件？此操作不可撤销。`)) return;
+  try {
+    const res = await fetch('/api/tasks/clear', { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '清空失败');
+    state.currentTask = null;
+    state.tasks = [];
+    renderHistory();
+    renderWorkspace();
+    showToast(`已清空 ${data.removedCount} 个历史批次，释放 ${fmtSize(data.freedBytes)}`, 3000);
+  } catch (e) {
+    showToast('清空失败：' + e.message);
+  }
+}
+
+async function selectTask(taskId) {
+  try {
+    const data = await fetch(`/api/tasks/${taskId}`).then(r => r.json());
+    state.currentTask = data;
+    renderHistory();
+    renderWorkspace();
+    switchView('workspace');
+  } catch (e) {
+    showToast('加载批次失败');
+  }
+}
+
+function renderWorkspace() {
+  const task = state.currentTask;
+  const tickets = task ? (task.tickets || []) : [];
+  const s = task ? task.summary : {
+    count: 0, totalAmount: 0, trainCount: 0, flightCount: 0,
+    trainAmount: 0, flightAmount: 0, needsReviewCount: 0, xbrlCount: 0,
+  };
+
+  document.getElementById('navTicketCount').textContent = s.count;
+  document.getElementById('kpiTotalAmount').textContent = s.totalAmount.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('kpiTrainAmt').textContent = s.trainAmount.toFixed(2);
+  document.getElementById('kpiFlightAmt').textContent = s.flightAmount.toFixed(2);
+  document.getElementById('kpiTotalCount').textContent = s.count;
+  document.getElementById('kpiTrainCnt').textContent = s.trainCount;
+  document.getElementById('kpiFlightCnt').textContent = s.flightCount;
+  document.getElementById('kpiTaskId').textContent = task ? `批次 #${task.taskId}` : '';
+
+  const totalForBar = s.trainAmount + s.flightAmount;
+  const trainPct = totalForBar > 0 ? (s.trainAmount / totalForBar * 100) : 50;
+  document.getElementById('ratioTrain').style.width = `${trainPct}%`;
+  document.getElementById('ratioFlight').style.width = `${100 - trainPct}%`;
+
+  const reviewPill = document.getElementById('kpiReviewPill');
+  if (s.needsReviewCount > 0) {
+    reviewPill.style.display = 'inline-flex';
+    document.getElementById('kpiReviewCnt').textContent = s.needsReviewCount;
+  } else {
+    reviewPill.style.display = 'none';
+  }
+
+  const xbrlPill = document.getElementById('kpiXbrlPill');
+  if (s.xbrlCount > 0) {
+    xbrlPill.style.display = 'inline-flex';
+    xbrlPill.textContent = `XBRL ${s.xbrlCount}/${s.count}`;
+  } else {
+    xbrlPill.style.display = 'none';
+  }
+
+  const rangeEl = document.getElementById('kpiDateRange');
+  rangeEl.textContent = (task && task.startDate && task.endDate)
+    ? `${task.startDate} ~ ${task.endDate}`
+    : (task ? task.createdAt : '');
+
+  const diag = task && task.diagnostics;
+  document.getElementById('diagBadge').innerHTML = (diag && diag.scannedEmails > 0)
+    ? `<span class="pill pill-gray">已扫描 ${diag.scannedEmails} 封 · 命中 ${diag.matchedEmails} 封</span>`
+    : '';
+
+  renderTickets();
+}
+
+function getFilteredTickets() {
+  if (!state.currentTask) return [];
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  return (state.currentTask.tickets || [])
+    .map((t, idx) => ({ ...t, _idx: idx }))
+    .filter(t => {
+      if (state.filter === 'train' && t.ticketType !== '火车') return false;
+      if (state.filter === 'flight' && t.ticketType !== '飞机') return false;
+      if (state.filter === 'review' && t.status !== 'needs_review') return false;
+      if (q) {
+        const hay = `${t.travelDate} ${t.carrier} ${t.route} ${t.vehicle} ${t.item}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (a.travelDate || '0000-00-00').localeCompare(b.travelDate || '0000-00-00'));
+}
+
+function renderTickets() {
+  const container = document.getElementById('ticketsContainer');
+  const list = getFilteredTickets();
+
+  if (!state.currentTask || !state.currentTask.tickets.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🎫</div>
+        <div class="empty-title">还没有提取票据</div>
+        <div class="empty-desc">点击下方按钮连接 QQ 邮箱或直读本地 Foxmail，一键获取所有电子发票与行程单</div>
+        <button class="btn-primary-cta" style="width:auto;display:inline-flex;padding:11px 22px;" onclick="switchView('fetch')">
+          立即提取发票
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  if (!list.length) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding:42px 24px;">
+        <div class="empty-title">没有符合筛选条件的票据</div>
+        <div class="empty-desc">尝试切换顶部分类或清空搜索关键词</div>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.displayMode === 'table') {
+    container.innerHTML = `
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>乘车/乘机日期</th>
+              <th>类型</th>
+              <th>车次 / 航班</th>
+              <th>行程路线</th>
+              <th>席别 / 项目</th>
+              <th>识别来源</th>
+              <th class="num-col">票价</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(t => `
+              <tr onclick="openModal(${t._idx})">
+                <td style="font-variant-numeric:tabular-nums;">${t.travelDate || '<span style="color:var(--amber)">待核对</span>'}</td>
+                <td><span class="pill ${t.ticketType === '飞机' ? 'pill-purple' : 'pill-blue'}">${t.ticketType}</span></td>
+                <td style="font-family:var(--font-mono);font-weight:600;">${t.carrier || '-'}</td>
+                <td style="font-weight:600;">${t.route}</td>
+                <td style="color:var(--text-secondary);">${t.vehicle} · ${t.item}</td>
+                <td><span class="pill ${t.status === 'needs_review' ? 'pill-amber' : ((t.parseSource||'').startsWith('xbrl') ? 'pill-green' : 'pill-gray')}">${SOURCE_LABELS[t.parseSource] || t.parseSource || '正常'}</span></td>
+                <td class="num-col">¥${Number(t.amount).toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    return;
+  }
+
+  // Group by month
+  const groups = {};
+  list.forEach(t => {
+    const valid = t.travelDate && t.travelDate.length >= 7;
+    const key = valid ? t.travelDate.slice(0, 7) : '0000-00';
+    const label = valid ? `${key.slice(0, 4)} 年 ${parseInt(key.slice(5, 7), 10)} 月` : '⚠️ 待核对票据';
+    if (!groups[key]) groups[key] = { key, label, items: [], sum: 0 };
+    groups[key].items.push(t);
+    groups[key].sum += Number(t.amount || 0);
+  });
+
+  const sortedGroups = Object.values(groups).sort((a, b) => a.key.localeCompare(b.key));
+  container.innerHTML = sortedGroups.map(g => `
+    <div class="month-group">
+      <div class="month-header">
+        <span class="month-title">${g.label}</span>
+        <span class="month-subtotal">${g.items.length} 张 · 小计 ¥${g.sum.toFixed(2)}</span>
+      </div>
+      <div class="ticket-grid">
+        ${g.items.map(renderTicketCard).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTicketCard(t) {
+  const isFlight = t.ticketType === '飞机';
+  const isReview = t.status === 'needs_review';
+  const parts = (t.route || '').split('-');
+  const fromCity = parts[0] || t.route || '未知';
+  const toCity = parts.slice(1).join('-') || '未知';
+  const srcLabel = SOURCE_LABELS[t.parseSource] || '';
+  const srcClass = isReview ? 'pill-amber' : ((t.parseSource || '').startsWith('xbrl') ? 'pill-green' : 'pill-gray');
+
+  return `
+    <div class="ticket-pass ${isFlight ? 'is-flight' : ''} ${isReview ? 'is-review' : ''}" onclick="openModal(${t._idx})">
+      <div class="pass-main">
+        <div class="pass-top">
+          <span class="pass-date">${t.travelDate || '日期未识别'}</span>
+          <div class="pass-tags">
+            ${isReview ? '<span class="pill pill-amber">待核对</span>' : ''}
+            ${srcLabel && !isReview ? `<span class="pill ${srcClass}">${srcLabel}</span>` : ''}
+          </div>
+        </div>
+        <div class="pass-route-row">
+          <div class="station-name" title="${fromCity}">${fromCity}</div>
+          <div class="route-connector">
+            <span class="carrier-code">${isFlight ? '✈️' : '🚄'} ${t.carrier || (isFlight ? '航班' : '车次')}</span>
+            <div class="route-line"></div>
+          </div>
+          <div class="station-name" style="text-align:right;" title="${toCity}">${toCity}</div>
+        </div>
+        <div class="pass-footer">
+          <span>${t.vehicle} · ${t.item}</span>
+          <span>${t.invoiceNo ? 'No.' + t.invoiceNo.slice(-6) : ''}</span>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="stub-amount"><span class="yen">¥</span>${Number(t.amount).toFixed(2)}</div>
+        <div class="stub-actions" onclick="event.stopPropagation()">
+          <button class="icon-btn" title="预览与核对" onclick="openModal(${t._idx})">✎</button>
+          <button class="icon-btn danger" title="移除此票" onclick="quickDelete(${t._idx})">✕</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function startFetch() {
+  const payload = {
+    source: state.source,
+    email: document.getElementById('fetchEmail').value.trim(),
+    code: document.getElementById('fetchCode').value.trim(),
+    startDate: document.getElementById('fetchStart').value,
+    endDate: document.getElementById('fetchEnd').value,
+    remember: true,
+  };
+
+  if (state.source === 'imap' && (!payload.email || !payload.code)) {
+    showToast('请先填写 QQ 邮箱和授权码');
+    return;
+  }
+
+  setLoading(true, state.source === 'foxmail' ? '正在扫描本机 Foxmail 邮件...' : '正在批量拉取邮箱发票...');
+  try {
+    const res = await fetch('/api/fetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    setLoading(false);
+
+    if (!res.ok || data.error) {
+      showToast('提取失败：' + (data.error || '请检查邮箱和授权码'), 3800);
+      return;
+    }
+
+    if (state.source === 'imap') {
+      document.getElementById('configDot').classList.add('connected');
+      document.getElementById('configStatusText').textContent = payload.email;
+      document.getElementById('sendFromEmail').value = payload.email;
+      document.getElementById('sendFromCode').value = payload.code;
+    }
+
+    if (!data.tickets || !data.tickets.length) {
+      const scanned = data.diagnostics ? data.diagnostics.scannedEmails : 0;
+      showToast(`扫描了 ${scanned} 封邮件，该日期范围内未找到发票`, 3200);
+      return;
+    }
+
+    state.currentTask = data;
+    await loadTasks(false);
+    renderWorkspace();
+    switchView('workspace');
+    const reviewMsg = data.summary.needsReviewCount > 0 ? `（含 ${data.summary.needsReviewCount} 张待核对）` : '';
+    showToast(`成功提取 ${data.summary.count} 张票据${reviewMsg}，合计 ¥${data.summary.totalAmount.toFixed(2)}`, 3400);
+  } catch (e) {
+    setLoading(false);
+    showToast('网络请求失败：' + e.message, 3400);
+  }
+}
+
+function openModal(idx) {
+  if (!state.currentTask) return;
+  const t = state.currentTask.tickets[idx];
+  if (!t) return;
+  state.editingIdx = idx;
+
+  document.getElementById('modalTitle').textContent = `${t.route || '票据详情'} · ${t.carrier || ''}`;
+  const badge = document.getElementById('modalSourceBadge');
+  badge.textContent = SOURCE_LABELS[t.parseSource] || t.parseSource || '已解析';
+  badge.className = `pill ${t.status === 'needs_review' ? 'pill-amber' : 'pill-green'}`;
+
+  const tid = state.currentTask.taskId;
+  const imgEl = document.getElementById('modalImg');
+  imgEl.src = t.jpgName ? `/output/${tid}/${encodeURIComponent(t.jpgName)}` : '';
+  imgEl.style.display = t.jpgName ? 'block' : 'none';
+
+  const pdfLink = document.getElementById('modalPdfLink');
+  if (t.pdfName) {
+    pdfLink.href = `/output/${tid}/${encodeURIComponent(t.pdfName)}`;
+    pdfLink.style.display = 'inline-flex';
+  } else {
+    pdfLink.style.display = 'none';
+  }
+
+  const noteBox = document.getElementById('modalNoteBox');
+  if (t.note) {
+    noteBox.textContent = '⚠️ ' + t.note;
+    noteBox.style.display = 'block';
+  } else {
+    noteBox.style.display = 'none';
+  }
+
+  document.getElementById('editDate').value = t.travelDate || '';
+  document.getElementById('editType').value = t.ticketType || '火车';
+  document.getElementById('editCarrier').value = t.carrier || '';
+  document.getElementById('editAmount').value = t.amount ?? 0;
+  document.getElementById('editRoute').value = t.route || '';
+  document.getElementById('editVehicle').value = t.vehicle || '';
+  document.getElementById('editItem').value = t.item || '票价';
+
+  document.getElementById('ticketModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('ticketModal').classList.remove('open');
+  state.editingIdx = -1;
+}
+
+async function saveEditingTicket() {
+  if (!state.currentTask || state.editingIdx < 0) return;
+  const tid = state.currentTask.taskId;
+  const payload = {
+    travelDate: document.getElementById('editDate').value,
+    ticketType: document.getElementById('editType').value,
+    carrier: document.getElementById('editCarrier').value.trim(),
+    amount: parseFloat(document.getElementById('editAmount').value || '0'),
+    route: document.getElementById('editRoute').value.trim(),
+    vehicle: document.getElementById('editVehicle').value.trim(),
+    item: document.getElementById('editItem').value.trim(),
+  };
+
+  try {
+    const res = await fetch(`/api/tasks/${tid}/tickets/${state.editingIdx}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '保存失败');
+    state.currentTask = data;
+    closeModal();
+    renderWorkspace();
+    loadTasks(false);
+    showToast('已保存修改，CSV 与打印版 PDF 已同步更新');
+  } catch (e) {
+    showToast('保存失败：' + e.message);
+  }
+}
+
+async function deleteEditingTicket() {
+  if (state.editingIdx < 0) return;
+  const idx = state.editingIdx;
+  closeModal();
+  await quickDelete(idx);
+}
+
+async function quickDelete(idx) {
+  if (!state.currentTask) return;
+  if (!confirm('确定从本次报销清单中移除这张票据？')) return;
+  const tid = state.currentTask.taskId;
+  try {
+    const res = await fetch(`/api/tasks/${tid}/tickets/${idx}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '删除失败');
+    state.currentTask = data;
+    renderWorkspace();
+    loadTasks(false);
+    showToast('已移除并更新汇总金额');
+  } catch (e) {
+    showToast('操作失败：' + e.message);
+  }
+}
+
+function downloadFile(kind) {
+  if (!state.currentTask) {
+    showToast('请先提取或选择一个批次');
+    return;
+  }
+  window.location.href = `/api/download/${state.currentTask.taskId}/${kind}`;
+}
+
+async function openFolder() {
+  if (!state.currentTask) {
+    showToast('请先提取或选择一个批次');
+    return;
+  }
+  await fetch(`/api/tasks/${state.currentTask.taskId}/open-folder`, { method: 'POST' });
+  showToast('已在 Finder 中打开导出目录');
+}
+
+async function sendEmailNow() {
+  if (!state.currentTask) {
+    showToast('请先提取或选择一个票据批次');
+    return;
+  }
+  const payload = {
+    taskId: state.currentTask.taskId,
+    email: document.getElementById('sendFromEmail').value.trim(),
+    code: document.getElementById('sendFromCode').value.trim(),
+    toAddress: document.getElementById('sendToEmail').value.trim(),
+  };
+  if (!payload.email || !payload.code || !payload.toAddress) {
+    showToast('请填写完整的发件箱、授权码和收件箱');
+    return;
+  }
+  setLoading(true, '正在打包并发送邮件...', '附件包含高清 JPG、原件 PDF、CSV 汇总和 print.pdf');
+  try {
+    const res = await fetch('/api/send-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    setLoading(false);
+    if (!res.ok || data.error) {
+      showToast('发送失败：' + (data.error || '请检查配置'), 3500);
+      return;
+    }
+    showToast(`已成功发送至 ${data.to}`, 3000);
+  } catch (e) {
+    setLoading(false);
+    showToast('发送出错：' + e.message);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+init();
+</script>
+</body>
+</html>

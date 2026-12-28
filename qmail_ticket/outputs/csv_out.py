@@ -19,8 +19,8 @@ class CsvWriter(OutputWriter):
         verified, unmatched = [], []
         for t in tickets:
             suffix = "-机票" if t.ticket_type == '飞机' else ""
-            expected = f"{t.travel_date}-{t.route}{suffix}"
-            if expected in jpg_set:
+            expected = t.file_stem or f"{t.travel_date}-{t.route}{suffix}"
+            if not jpg_set or expected in jpg_set:
                 verified.append(t)
             else:
                 unmatched.append(t)

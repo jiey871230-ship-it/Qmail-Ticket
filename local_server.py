@@ -10,15 +10,16 @@ from dataclasses import asdict
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, unquote
 
-# 将 cloud 函数目录加入 path
-ROOT = os.path.dirname(os.path.abspath(__file__))
-CF_DIR = os.path.join(ROOT, 'cloudfunctions', 'fetchTickets')
-sys.path.insert(0, CF_DIR)
-
 import fitz
 from PIL import Image
+
+# 将 cloud 函数目录加入 path（放在系统 fitz/PIL 导入之后，避免 macOS 加载云函数 Linux .so）
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CF_DIR = os.path.join(ROOT, 'cloudfunctions', 'fetchTickets')
+sys.path.append(CF_DIR)
+
 from sources.imap import ImapSource
-from parsers import get_parser
+from parsers import get_parser, deduplicate_and_assign_names
 from models import Ticket
 
 OUTPUT_DIR = os.path.join(ROOT, 'local_output')
@@ -98,36 +99,42 @@ class Handler(SimpleHTTPRequestHandler):
                 })
                 return
 
-            # 2. 逐封解析
-            all_tickets = []
-            jpg_paths = []
-
+            # 2. 逐封解析并去重
+            raw_results = []
             for raw in raw_emails:
                 parser = get_parser(raw)
                 if not parser:
                     continue
-                results = parser.parse(raw)
-                if not results:
+                try:
+                    results = parser.parse(raw)
+                except Exception:
                     continue
-                for pdf_bytes, pdf_name, tickets in results:
-                    # 转 JPG
-                    jpg_bytes = _pdf_to_jpg_bytes(pdf_bytes)
-                    jpg_name = pdf_name.replace('.pdf', '.jpg')
-                    jpg_path = os.path.join(task_dir, jpg_name)
-                    with open(jpg_path, 'wb') as f:
-                        f.write(jpg_bytes)
-                    jpg_paths.append(f'{task_id}/{jpg_name}')
+                if results:
+                    raw_results.extend(results)
 
-                    # 保存原始 PDF
-                    pdf_path = os.path.join(task_dir, pdf_name)
-                    with open(pdf_path, 'wb') as f:
-                        f.write(pdf_bytes)
+            deduped = deduplicate_and_assign_names(raw_results)
+            all_tickets = []
+            jpg_paths = []
 
-                    for t in tickets:
-                        td = _ticket_to_dict(t)
-                        td['jpgFileId'] = f'{task_id}/{jpg_name}'
-                        td['pdfFileId'] = f'{task_id}/{pdf_name}'
-                        all_tickets.append(td)
+            for pdf_bytes, pdf_name, tickets in deduped:
+                # 转 JPG
+                jpg_bytes = _pdf_to_jpg_bytes(pdf_bytes)
+                jpg_name = pdf_name.replace('.pdf', '.jpg')
+                jpg_path = os.path.join(task_dir, jpg_name)
+                with open(jpg_path, 'wb') as f:
+                    f.write(jpg_bytes)
+                jpg_paths.append(f'{task_id}/{jpg_name}')
+
+                # 保存原始 PDF
+                pdf_path = os.path.join(task_dir, pdf_name)
+                with open(pdf_path, 'wb') as f:
+                    f.write(pdf_bytes)
+
+                for t in tickets:
+                    td = _ticket_to_dict(t)
+                    td['jpgFileId'] = f'{task_id}/{jpg_name}'
+                    td['pdfFileId'] = f'{task_id}/{pdf_name}'
+                    all_tickets.append(td)
 
             if not all_tickets:
                 self._json_response(200, {
@@ -276,6 +283,10 @@ def _ticket_to_dict(t):
         'ticketType': t.ticket_type,
         'vehicle': t.vehicle,
         'item': t.item,
+        'invoiceNo': t.invoice_no,
+        'parseSource': t.parse_source,
+        'status': t.status,
+        'note': t.note,
     }
 
 

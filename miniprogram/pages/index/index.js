@@ -78,9 +78,17 @@ Page({
       this.setData({ loading: false })
 
       if (result.tickets.length === 0) {
-        wx.showToast({ title: '未找到票据', icon: 'none' })
+        const diag = result.diagnostics
+        const msg = diag
+          ? `扫描 ${diag.scannedEmails} 封邮件，未找到票据`
+          : '未找到票据'
+        wx.showToast({ title: msg, icon: 'none', duration: 2500 })
       } else {
-        wx.showToast({ title: `找到 ${result.summary.count} 张票据`, icon: 'success' })
+        const reviewCount = (result.summary && result.summary.needsReviewCount) || 0
+        const title = reviewCount > 0
+          ? `找到 ${result.summary.count} 张（${reviewCount} 张待核对）`
+          : `找到 ${result.summary.count} 张票据`
+        wx.showToast({ title, icon: 'success', duration: 2000 })
         wx.switchTab({ url: '/pages/tickets/tickets' })
       }
     } catch (e) {

@@ -1,30 +1,35 @@
-"""Foxmail 本地邮件源"""
+"""Foxmail 本地邮件源（修复未解码 Subject 与硬编码 Base64 漏检问题）"""
+from __future__ import annotations
+
+import email
 import glob
 import os
 import re
-import subprocess
-import sys
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 
+from qmail_ticket.email_utils import decode_mime_str
 from qmail_ticket.models import RawEmail
 from qmail_ticket.sources.base import MailSource
+from qmail_ticket.sources.imap import is_ticket_email
 
 FOXMAIL_PROFILES = os.path.expanduser(
     "~/Library/Containers/com.tencent.Foxmail/Data/Library/Foxmail/Profiles"
 )
 
-# Base64 编码的邮件主题（用于 grep 搜索）
-_SUBJECT_12306_B64 = "zfjJz7m6xrHPtc2zLbXn19O3osaxzajWqg=="
-_SUBJECT_CTRIP_B64 = "5pC656iLOiDnlLXlrZDmiqXplIDlh63or4E=="
 
-
-def _parse_email_date(filepath: str) -> datetime | None:
+def _parse_email_date(head_bytes: bytes) -> datetime | None:
     """从邮件文件头部解析 Date 字段。"""
     try:
-        with open(filepath, 'rb') as f:
-            head = f.read(5120).decode('utf-8', errors='replace')
+        msg = email.message_from_bytes(head_bytes)
+        date_hdr = msg.get("Date")
+        if date_hdr:
+            dt = parsedate_to_datetime(date_hdr)
+            return dt.replace(tzinfo=None) if dt else None
     except Exception:
-        return None
+        pass
+
+    head = head_bytes.decode('utf-8', errors='replace')
     m = re.search(r'^Date:\s*(.+)$', head, re.MULTILINE | re.IGNORECASE)
     if not m:
         return None
@@ -32,79 +37,73 @@ def _parse_email_date(filepath: str) -> datetime | None:
     for fmt in ('%a, %d %b %Y %H:%M:%S %z', '%d %b %Y %H:%M:%S %z',
                 '%a, %d %b %Y %H:%M:%S', '%d %b %Y %H:%M:%S'):
         try:
-            return datetime.strptime(s, fmt)
+            return datetime.strptime(s, fmt).replace(tzinfo=None)
         except ValueError:
             continue
     return None
 
 
-def _filter_by_date(files: list[str], start_date: datetime | None,
-                    end_date: datetime | None, label: str) -> list[str]:
-    """按日期范围过滤邮件文件。"""
-    out = []
-    for fp in files:
-        d = _parse_email_date(fp)
-        if d is None:
-            out.append(fp)
-            continue
-        d = d.replace(tzinfo=None)
-        if start_date and d < start_date:
-            continue
-        if end_date and d > end_date:
-            continue
-        out.append(fp)
-    print(f"  日期筛选 ({label}): {len(out)}/{len(files)} 封")
-    return out
-
-
 class FoxmailSource(MailSource):
     """Foxmail 本地邮件源"""
+
+    def __init__(self):
+        self.last_stats: dict[str, int] = {
+            "scanned_emails": 0,
+            "matched_emails": 0,
+        }
 
     def connect(self, **kwargs) -> None:
         pass
 
     def search(self, start_date=None, end_date=None) -> list[RawEmail]:
-        train_files, flight_files = [], []
+        results: list[RawEmail] = []
+        scanned = 0
 
         for profile_dir in glob.glob(os.path.join(FOXMAIL_PROFILES, "*")):
             mail_root = os.path.join(profile_dir, "Mail")
             if not os.path.isdir(mail_root):
                 continue
 
-            for pattern, lst in [
-                (_SUBJECT_12306_B64, train_files),
-                (_SUBJECT_CTRIP_B64, flight_files),
-            ]:
-                try:
-                    r = subprocess.run(
-                        ["grep", "-rl", pattern, mail_root, "--include=*.mail"],
-                        capture_output=True, text=True, timeout=30
-                    )
-                    for line in r.stdout.strip().split("\n"):
-                        if line:
-                            lst.append(line)
-                except Exception as e:
-                    print(f"  搜索出错: {e}", file=sys.stderr)
+            for dirpath, _, filenames in os.walk(mail_root):
+                for fn in filenames:
+                    if not fn.lower().endswith('.mail'):
+                        continue
+                    scanned += 1
+                    filepath = os.path.join(dirpath, fn)
+                    try:
+                        with open(filepath, 'rb') as f:
+                            head_bytes = f.read(8192)
+                        if start_date or end_date:
+                            dt = _parse_email_date(head_bytes)
+                            if dt is not None:
+                                if start_date and dt < start_date:
+                                    continue
+                                if end_date and dt > end_date:
+                                    continue
 
-        if start_date or end_date:
-            train_files = _filter_by_date(train_files, start_date, end_date, "12306")
-            flight_files = _filter_by_date(flight_files, start_date, end_date, "携程")
+                        hdr_msg = email.message_from_bytes(head_bytes)
+                        subject = decode_mime_str(hdr_msg.get("Subject"))
+                        sender = decode_mime_str(hdr_msg.get("From"))
 
-        results = []
-        for filepath in train_files + flight_files:
-            try:
-                with open(filepath, 'rb') as f:
-                    raw_bytes = f.read()
-                head = raw_bytes[:5120].decode('utf-8', errors='replace')
-                m = re.search(r'^Subject:\s*(.+)$', head, re.MULTILINE | re.IGNORECASE)
-                subject = m.group(1).strip() if m else ''
-                results.append(RawEmail(
-                    source='foxmail', uid=None,
-                    raw_bytes=raw_bytes, subject=subject
-                ))
-            except Exception:
-                continue
+                        if not is_ticket_email(subject, sender):
+                            continue
 
+                        with open(filepath, 'rb') as f:
+                            raw_bytes = f.read()
+                        results.append(RawEmail(
+                            source='foxmail',
+                            uid=None,
+                            raw_bytes=raw_bytes,
+                            subject=subject,
+                            sender=sender,
+                        ))
+                    except Exception:
+                        continue
+
+        self.last_stats = {
+            "scanned_emails": scanned,
+            "matched_emails": len(results),
+        }
         return results
 
     def disconnect(self) -> None:
