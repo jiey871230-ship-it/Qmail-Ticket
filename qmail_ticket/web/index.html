@@ -1120,8 +1120,416 @@ tbody tr:last-child td { border-bottom: none; }
 
 .toast.show { opacity: 1; transform: translateY(0); }
 
+/* ── Inline Helper Link & Cloud Checkbox ── */
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.label-row .form-label {
+  margin-bottom: 0;
+}
+
+.inline-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.inline-link-btn:hover {
+  background: var(--blue-soft);
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: -6px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* ── Auth Passcode Overlay ── */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(245, 245, 247, 0.86);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1600;
+  padding: 24px;
+}
+
+.auth-overlay.open { display: flex; }
+
+.auth-card {
+  width: min(400px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-modal);
+  padding: 34px 30px 28px;
+  text-align: center;
+}
+
+.auth-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0071E3, #5856D6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.25);
+}
+
+.auth-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.auth-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--red);
+  min-height: 18px;
+}
+
+.footer-lock-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.footer-lock-btn:hover {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+/* ── Illustrated Usage Guide ── */
+.guide-hero {
+  background:
+    radial-gradient(600px 220px at 90% 0%, rgba(0, 113, 227, 0.14), transparent 65%),
+    radial-gradient(500px 200px at 10% 100%, rgba(88, 86, 214, 0.10), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.guide-hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+
+.guide-hero-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.guide-anchors {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guide-anchor-chip {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.guide-anchor-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.guide-section {
+  margin-bottom: 28px;
+}
+
+.guide-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.guide-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.guide-section-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.guide-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #0071E3, #5856D6);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  margin-right: 10px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-step-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.guide-step-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.guide-step-text {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.guide-step-text b {
+  color: var(--text);
+}
+
+.guide-kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.guide-callout {
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.guide-callout.tip {
+  background: var(--blue-soft);
+  color: #0B4F9C;
+}
+
+.guide-callout.warn {
+  background: var(--amber-soft);
+  color: #92400E;
+}
+
+.guide-callout.danger {
+  background: var(--red-soft);
+  color: #991B1B;
+}
+
+.guide-svg-frame {
+  background: #F4F6FA;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.guide-svg-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+
+.guide-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.guide-flow-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+}
+
+.guide-flow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.guide-flow-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.guide-flow-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  transition: transform 0.15s;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+  color: var(--blue);
+}
+
+.faq-body {
+  padding: 0 18px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
 @media (max-width: 1024px) {
-  .kpi-grid, .fetch-layout, .export-grid, .modal-body { grid-template-columns: 1fr; }
+  .kpi-grid, .fetch-layout, .export-grid, .modal-body, .guide-step-card, .guide-flow-grid { grid-template-columns: 1fr; }
   .ticket-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -1162,13 +1570,19 @@ tbody tr:last-child td { border-bottom: none; }
         <button class="nav-item" data-view="export" onclick="switchView('export')">
           <span>📤</span> 导出与发送
         </button>
+        <button class="nav-item" data-view="guide" onclick="switchView('guide')">
+          <span>📖</span> 使用教程
+        </button>
+        <button class="nav-item" id="navAdminItem" data-view="admin" style="display:none;" onclick="switchView('admin')">
+          <span>🛡️</span> 账号管理
+        </button>
       </div>
     </div>
 
     <div class="history-box">
       <div class="history-header-row">
         <div class="nav-section-label">历史提取批次</div>
-        <button class="btn-clear-history" id="clearHistoryBtn" onclick="clearAllHistory()" title="清空所有本地历史文件">清空</button>
+        <button class="btn-clear-history" id="clearHistoryBtn" onclick="clearAllHistory()" title="清空所有历史文件">清空</button>
       </div>
       <div class="history-list" id="historyList"></div>
     </div>
@@ -1176,6 +1590,7 @@ tbody tr:last-child td { border-bottom: none; }
     <div class="sidebar-footer">
       <span class="status-dot" id="configDot"></span>
       <span id="configStatusText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">未配置 QQ 邮箱</span>
+      <button class="footer-lock-btn" id="logoutBtn" style="display:none;" onclick="logoutAuth()" title="退出登录">退出</button>
     </div>
   </aside>
 
@@ -1227,7 +1642,7 @@ tbody tr:last-child td { border-bottom: none; }
             <button class="btn-soft primary" onclick="downloadFile('print.pdf')">🖨️ 打印版 PDF</button>
             <button class="btn-soft" onclick="downloadFile('csv')">📊 CSV 汇总表</button>
             <button class="btn-soft" onclick="downloadFile('zip')">📦 打包 ZIP</button>
-            <button class="btn-soft" onclick="openFolder()">📂 打开文件夹</button>
+            <button class="btn-soft" id="btnOpenFolderKpi" onclick="openFolder()">📂 打开文件夹</button>
           </div>
         </div>
       </div>
@@ -1267,7 +1682,7 @@ tbody tr:last-child td { border-bottom: none; }
         <div class="panel-card">
           <div class="form-group">
             <label class="form-label">邮件来源</label>
-            <div class="segmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
+            <div class="segmented" id="sourceSegmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
               <button class="seg-btn active" id="srcBtnImap" onclick="setSource('imap')">📧 QQ 邮箱 IMAP</button>
               <button class="seg-btn" id="srcBtnFoxmail" onclick="setSource('foxmail')">🦊 Foxmail 本地直读</button>
             </div>
@@ -1279,8 +1694,18 @@ tbody tr:last-child td { border-bottom: none; }
               <input class="form-input" id="fetchEmail" type="email" placeholder="example@qq.com" />
             </div>
             <div class="form-group">
-              <label class="form-label">IMAP 授权码（非登录密码）</label>
-              <input class="form-input" id="fetchCode" type="password" placeholder="16 位 QQ 邮箱授权码" />
+              <div class="label-row">
+                <label class="form-label">IMAP 授权码（非登录密码）</label>
+                <button type="button" class="inline-link-btn" onclick="switchView('guide')">如何获取 16 位授权码？图文教程 →</button>
+              </div>
+              <input class="form-input" id="fetchCode" type="password" placeholder="16 位 QQ 邮箱授权码（粘贴带空格会自动去除）" />
+            </div>
+            <div class="remember-row" id="rememberRow">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberCreds" checked />
+                <span id="rememberText">记住邮箱与授权码</span>
+              </label>
+              <button type="button" class="inline-link-btn" id="clearBrowserCredsBtn" style="display:none;color:var(--text-tertiary);" onclick="clearBrowserCreds()">清除本地记录</button>
             </div>
           </div>
 
@@ -1369,7 +1794,7 @@ tbody tr:last-child td { border-bottom: none; }
             <button class="btn-soft" onclick="downloadFile('zip')">打包下载</button>
           </div>
 
-          <div class="download-item">
+          <div class="download-item" id="exportOpenFolderItem">
             <div class="file-badge" style="background:rgba(0,0,0,0.06);color:var(--text);">DIR</div>
             <div class="download-info">
               <div class="download-title">本地文件目录</div>
@@ -1386,8 +1811,11 @@ tbody tr:last-child td { border-bottom: none; }
             <input class="form-input" id="sendFromEmail" type="email" placeholder="example@qq.com" />
           </div>
           <div class="form-group">
-            <label class="form-label">QQ 邮箱授权码</label>
-            <input class="form-input" id="sendFromCode" type="password" placeholder="授权码" />
+            <div class="label-row">
+              <label class="form-label">QQ 邮箱授权码</label>
+              <button type="button" class="inline-link-btn" onclick="switchView('guide')">查看获取教程 →</button>
+            </div>
+            <input class="form-input" id="sendFromCode" type="password" placeholder="16 位 QQ 邮箱授权码" />
           </div>
           <div class="form-group">
             <label class="form-label">收件邮箱（财务或个人邮箱）</label>
@@ -1399,7 +1827,438 @@ tbody tr:last-child td { border-bottom: none; }
         </div>
       </div>
     </section>
+
+    <!-- VIEW 4: ILLUSTRATED USAGE GUIDE -->
+    <section class="view" id="view-guide">
+      <div class="guide-hero">
+        <div>
+          <h1 class="guide-hero-title">使用教程 · 3 分钟上手车票管家</h1>
+          <p class="guide-hero-sub">图文详解如何获取 QQ 邮箱 16 位 IMAP 授权码（安全码），以及如何一键提取火车票、机票并导出报销套包。</p>
+          <div class="guide-anchors">
+            <button type="button" class="guide-anchor-chip" onclick="scrollGuide('guide-qq-auth')">🔐 5 步获取 QQ 授权码</button>
+            <button type="button" class="guide-anchor-chip" onclick="scrollGuide('guide-workflow')">⚡ 3 步提取报销</button>
+            <button type="button" class="guide-anchor-chip" onclick="scrollGuide('guide-faq')">❓ 常见问题</button>
+          </div>
+        </div>
+        <button type="button" id="guidePrimaryCta" class="btn-primary-cta" style="width:auto;padding:12px 22px;" onclick="onGuidePrimaryCta()">
+          已准备好，去提取发票 →
+        </button>
+      </div>
+
+      <!-- SECTION 1: QQ MAIL AUTH CODE -->
+      <div class="guide-section" id="guide-qq-auth">
+        <div class="guide-section-header">
+          <h2 class="guide-section-title">🔐 5 步获取 QQ 邮箱授权码（安全码）</h2>
+          <span class="guide-section-desc">只需配置一次，后续可重复使用（修改 QQ 密码后需重新生成）</span>
+        </div>
+
+        <div class="guide-steps">
+          <!-- Step 1 -->
+          <div class="guide-step-card">
+            <div>
+              <div class="guide-step-head">
+                <span class="guide-step-num">1</span>
+                <span class="guide-step-title">用电脑浏览器登录 QQ 邮箱网页版</span>
+              </div>
+              <p class="guide-step-text">
+                在电脑浏览器地址栏输入 <span class="guide-kbd">https://mail.qq.com</span>，使用手机 QQ / 微信扫码或账号密码登录你的 QQ 邮箱。
+              </p>
+              <div class="guide-callout tip">
+                <span>💡</span>
+                <span><b>提示：</b>请务必在<b>电脑网页端</b>操作，手机 QQ 邮箱 App 内无法直接生成 IMAP 授权码。</span>
+              </div>
+            </div>
+            <div class="guide-svg-frame">
+              <svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+                <rect width="520" height="230" rx="8" fill="#FFFFFF"/>
+                <!-- Browser chrome -->
+                <rect width="520" height="34" fill="#E9EDF3"/>
+                <circle cx="18" cy="17" r="5" fill="#FF5F57"/>
+                <circle cx="34" cy="17" r="5" fill="#FEBC2E"/>
+                <circle cx="50" cy="17" r="5" fill="#28C840"/>
+                <rect x="74" y="7" width="380" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <text x="90" y="21" font-size="11" fill="#0F172A">🔒 https://mail.qq.com</text>
+                <rect x="70" y="4" width="190" height="26" rx="12" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+                <!-- QQ Mail Login Body -->
+                <rect x="28" y="54" width="170" height="22" rx="4" fill="#EEF2FF"/>
+                <text x="36" y="69" font-size="13" font-weight="700" fill="#1E40AF">QQ邮箱</text>
+                <text x="86" y="69" font-size="10" fill="#64748B">mail.qq.com</text>
+                <text x="36" y="108" font-size="16" font-weight="700" fill="#1E293B">QQ邮箱，常联系！</text>
+                <text x="36" y="130" font-size="11" fill="#64748B">电脑浏览器登录后，即可进入</text>
+                <text x="36" y="148" font-size="11" fill="#64748B">邮箱右上角「设置」开通 IMAP</text>
+                <rect x="36" y="168" width="136" height="26" rx="6" fill="#EFF6FF"/>
+                <text x="48" y="185" font-size="10.5" fill="#1D4ED8">建议使用 Chrome / Safari / Edge</text>
+                <!-- Login card -->
+                <rect x="292" y="54" width="198" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <text x="352" y="78" font-size="12" font-weight="700" fill="#1E293B">快捷登录</text>
+                <line x1="306" y1="88" x2="476" y2="88" stroke="#E2E8F0"/>
+                <!-- QR placeholder -->
+                <rect x="355" y="102" width="72" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <rect x="363" y="110" width="18" height="18" fill="#1E293B"/>
+                <rect x="366" y="113" width="12" height="12" fill="#FFFFFF"/>
+                <rect x="369" y="116" width="6" height="6" fill="#1E293B"/>
+                <rect x="401" y="110" width="18" height="18" fill="#1E293B"/>
+                <rect x="404" y="113" width="12" height="12" fill="#FFFFFF"/>
+                <rect x="407" y="116" width="6" height="6" fill="#1E293B"/>
+                <rect x="363" y="148" width="18" height="18" fill="#1E293B"/>
+                <rect x="366" y="151" width="12" height="12" fill="#FFFFFF"/>
+                <rect x="369" y="154" width="6" height="6" fill="#1E293B"/>
+                <rect x="387" y="134" width="8" height="8" fill="#2563EB"/>
+                <rect x="401" y="148" width="6" height="6" fill="#1E293B"/>
+                <rect x="411" y="156" width="8" height="8" fill="#1E293B"/>
+                <rect x="387" y="152" width="8" height="8" fill="#1E293B"/>
+                <text x="342" y="194" font-size="10.5" fill="#475569">手机 QQ / 微信 扫码登录</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="guide-step-card">
+            <div>
+              <div class="guide-step-head">
+                <span class="guide-step-num">2</span>
+                <span class="guide-step-title">点击顶部「设置」，再切换到「账号」</span>
+              </div>
+              <p class="guide-step-text">
+                登录邮箱首页后，点击顶部账号栏中的<b>「设置」</b>按钮（新版界面在右上角齿轮图标处）；进入设置页后，点击第二栏标签<b>「账号」</b>（或「账号与安全」）。
+              </p>
+              <div class="guide-callout tip">
+                <span>🧭</span>
+                <span><b>位置参考：</b>设置 → 账号 → 向下滚动找到 <b>POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV 服务</b>。</span>
+              </div>
+            </div>
+            <div class="guide-svg-frame">
+              <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+                <rect width="520" height="220" rx="8" fill="#FFFFFF"/>
+                <!-- Top bar -->
+                <rect width="520" height="46" fill="#EEF3FA"/>
+                <rect x="18" y="11" width="76" height="24" rx="5" fill="#1E5CB3"/>
+                <text x="32" y="27" font-size="12" font-weight="700" fill="#FFFFFF">QQ邮箱</text>
+                <text x="114" y="27" font-size="11" fill="#334155">your_email@qq.com</text>
+                <text x="350" y="27" font-size="11" fill="#64748B">首页 |</text>
+                <text x="392" y="27" font-size="12" font-weight="700" fill="#1E5CB3">设置</text>
+                <text x="424" y="27" font-size="11" fill="#64748B">| 帮助 | 退出</text>
+                <!-- Spotlight 1 -->
+                <rect x="383" y="9" width="44" height="28" rx="6" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+                <circle cx="431" cy="11" r="8" fill="#EF4444"/>
+                <text x="428" y="15" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+                <!-- Sub tabs -->
+                <rect x="18" y="64" width="484" height="34" fill="#F8FAFC" stroke="#E2E8F0"/>
+                <text x="38" y="85" font-size="12" fill="#475569">常规</text>
+                <rect x="86" y="64" width="72" height="34" fill="#FFFFFF"/>
+                <rect x="86" y="95" width="72" height="3" fill="#1E5CB3"/>
+                <text x="108" y="85" font-size="12.5" font-weight="700" fill="#1E5CB3">账号</text>
+                <text x="180" y="85" font-size="12" fill="#475569">换肤</text>
+                <text x="234" y="85" font-size="12" fill="#475569">收信规则</text>
+                <text x="314" y="85" font-size="12" fill="#475569">反垃圾</text>
+                <text x="380" y="85" font-size="12" fill="#475569">客户端</text>
+                <!-- Spotlight 2 -->
+                <rect x="84" y="62" width="76" height="38" rx="6" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+                <circle cx="164" cy="64" r="8" fill="#EF4444"/>
+                <text x="161" y="68" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+                <!-- Arrow from 1 to 2 -->
+                <path d="M 405 39 C 405 56, 122 44, 122 59" fill="none" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <!-- Skeleton content below -->
+                <rect x="26" y="118" width="160" height="12" rx="4" fill="#E2E8F0"/>
+                <rect x="26" y="140" width="310" height="10" rx="4" fill="#F1F5F9"/>
+                <rect x="26" y="160" width="468" height="44" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+                <text x="40" y="180" font-size="11.5" font-weight="700" fill="#1E40AF">↓ 向下滚动页面，找到「POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV 服务」</text>
+                <text x="40" y="196" font-size="10.5" fill="#475569">继续看下一步图示说明</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="guide-step-card">
+            <div>
+              <div class="guide-step-head">
+                <span class="guide-step-num">3</span>
+                <span class="guide-step-title">开启「IMAP/SMTP 服务」并设为“全部邮件”</span>
+              </div>
+              <p class="guide-step-text">
+                找到 <b>IMAP/SMTP 服务</b> 那一行，点击右侧<b>「开启」</b>（若显示已开启，则点击<b>「管理服务」→「生成授权码」</b>）。
+              </p>
+              <div class="guide-callout warn">
+                <span>⚠️</span>
+                <span><b>关键防踩坑：</b>在同一页面下方的<b>「收取选项」</b>中，务必把默认的「最近 30 天」改为<b>「全部邮件」</b>，否则提取 1 个月前的发票时会漏掉！</span>
+              </div>
+            </div>
+            <div class="guide-svg-frame">
+              <svg viewBox="0 0 520 246" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+                <rect width="520" height="246" rx="8" fill="#FFFFFF"/>
+                <!-- Section box -->
+                <rect x="16" y="16" width="488" height="214" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="30" y="40" font-size="12" font-weight="700" fill="#0F172A">POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV 服务</text>
+                <line x1="28" y1="50" x2="492" y2="50" stroke="#E2E8F0"/>
+                <!-- Row 1: POP3 -->
+                <text x="32" y="76" font-size="11.5" fill="#64748B">POP3/SMTP 服务 (无需开启)</text>
+                <text x="275" y="76" font-size="11" fill="#94A3B8">已关闭 | 开启</text>
+                <line x1="28" y1="90" x2="492" y2="90" stroke="#E2E8F0"/>
+                <!-- Row 2: IMAP -->
+                <rect x="24" y="96" width="472" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+                <text x="34" y="122" font-size="12" font-weight="700" fill="#1E3A8A">IMAP/SMTP 服务</text>
+                <text x="150" y="122" font-size="10.5" fill="#64748B">(支持 Foxmail、本工具等)</text>
+                <text x="330" y="122" font-size="11" fill="#475569">已关闭 |</text>
+                <rect x="378" y="106" width="60" height="24" rx="5" fill="#1E5CB3"/>
+                <text x="396" y="122" font-size="11.5" font-weight="700" fill="#FFFFFF">开启</text>
+                <!-- Spotlight on Enable -->
+                <rect x="374" y="102" width="68" height="32" rx="7" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+                <text x="448" y="122" font-size="10.5" font-weight="700" fill="#EF4444">点这里</text>
+                <!-- Row 3: Fetch option -->
+                <rect x="24" y="152" width="472" height="64" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+                <text x="36" y="175" font-size="12" font-weight="700" fill="#92400E">★ 必改设置：收取选项（同步范围）</text>
+                <!-- Radio 1 -->
+                <circle cx="46" cy="198" r="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                <text x="58" y="202" font-size="11" fill="#64748B">最近 30 天（默认，会漏老发票）</text>
+                <!-- Radio 2 selected -->
+                <circle cx="278" cy="198" r="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+                <circle cx="278" cy="198" r="3" fill="#16A34A"/>
+                <text x="290" y="202" font-size="12" font-weight="700" fill="#15803D">全部邮件 ✓（推荐选择）</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="guide-step-card">
+            <div>
+              <div class="guide-step-head">
+                <span class="guide-step-num">4</span>
+                <span class="guide-step-title">完成手机短信或微信扫码验证</span>
+              </div>
+              <p class="guide-step-text">
+                点击「开启」或「生成授权码」后，QQ 邮箱会弹出安全验证窗口：按提示用绑定的手机号<b>发送指定短信</b>（或在弹窗中选择<b>微信/QQ 扫码验证</b>），然后点击<b>「我已发送」</b>。
+              </p>
+              <div class="guide-callout tip">
+                <span>📱</span>
+                <span><b>提示：</b>短信仅用于腾讯验证身份，运营商按普通短信资费收取（通常 0.1 元或免费）。</span>
+              </div>
+            </div>
+            <div class="guide-svg-frame">
+              <svg viewBox="0 0 520 226" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+                <rect width="520" height="226" rx="8" fill="#E2E8F0"/>
+                <!-- Modal dialog -->
+                <rect x="64" y="22" width="392" height="182" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <text x="86" y="50" font-size="14" font-weight="700" fill="#0F172A">验证密保</text>
+                <text x="424" y="50" font-size="14" fill="#94A3B8">✕</text>
+                <line x1="80" y1="62" x2="440" y2="62" stroke="#E2E8F0"/>
+                <text x="86" y="88" font-size="12" fill="#334155">请使用绑定手机发送以下短信，以确认本人操作：</text>
+                <!-- SMS box -->
+                <rect x="86" y="100" width="348" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="102" y="121" font-size="11.5" fill="#475569">发送内容：</text>
+                <text x="164" y="121" font-size="12.5" font-weight="700" fill="#1E5CB3">配置邮件客户端</text>
+                <text x="102" y="140" font-size="11.5" fill="#475569">接收号码：</text>
+                <text x="164" y="140" font-size="12.5" font-weight="700" fill="#0F172A">1069 0700 69</text>
+                <!-- Button -->
+                <rect x="296" y="164" width="66" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+                <text x="317" y="182" font-size="11.5" fill="#475569">取消</text>
+                <rect x="372" y="164" width="68" height="28" rx="6" fill="#1E5CB3"/>
+                <text x="383" y="182" font-size="11.5" font-weight="700" fill="#FFFFFF">我已发送</text>
+                <rect x="368" y="160" width="76" height="36" rx="8" fill="none" stroke="#EF4444" stroke-width="2.2"/>
+                <!-- Tip -->
+                <text x="86" y="182" font-size="10.5" fill="#64748B">也支持界面上的微信/QQ扫码</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="guide-step-card">
+            <div>
+              <div class="guide-step-head">
+                <span class="guide-step-num">5</span>
+                <span class="guide-step-title">复制 16 位授权码，粘贴到本系统</span>
+              </div>
+              <p class="guide-step-text">
+                验证通过后，页面会显示一串 <b>16 位小写字母组成的授权码</b>（例如 <span class="guide-kbd">abcd efgh ijkl mnop</span>）。点击复制后，回到「邮件提取中心」粘贴进<b>「IMAP 授权码」</b>输入框即可。
+              </p>
+              <div class="guide-callout danger">
+                <span>🚫</span>
+                <span><b>切勿填错：</b>这里填的是<b>16 位授权码</b>，<b>不是</b>你的 QQ 登录密码！粘贴时带空格没关系，系统会自动去除空格。</span>
+              </div>
+            </div>
+            <div class="guide-svg-frame">
+              <svg viewBox="0 0 520 232" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+                <rect width="520" height="232" rx="8" fill="#FFFFFF"/>
+                <!-- Top card: QQ Mail success -->
+                <rect x="20" y="16" width="480" height="94" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+                <circle cx="48" cy="44" r="11" fill="#16A34A"/>
+                <text x="43" y="49" font-size="13" font-weight="700" fill="#FFFFFF">✓</text>
+                <text x="68" y="49" font-size="13" font-weight="700" fill="#166534">IMAP/SMTP 服务已开启，以下是您的授权码：</text>
+                <rect x="68" y="62" width="290" height="36" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+                <text x="90" y="86" font-size="17" font-weight="700" fill="#0F172A" font-family="SF Mono, Menlo, monospace" letter-spacing="1.5">abcd efgh ijkl mnop</text>
+                <rect x="372" y="66" width="66" height="28" rx="6" fill="#16A34A"/>
+                <text x="392" y="84" font-size="11.5" font-weight="700" fill="#FFFFFF">复制</text>
+                <!-- Arrow down -->
+                <path d="M 213 104 L 213 136" stroke="#0071E3" stroke-width="3"/>
+                <polygon points="206,132 220,132 213,143" fill="#0071E3"/>
+                <text x="226" y="128" font-size="11.5" font-weight="700" fill="#0071E3">粘贴到车票管家（自动去空格）</text>
+                <!-- Bottom card: Qmail-Ticket input -->
+                <rect x="20" y="148" width="480" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="38" y="170" font-size="11.5" font-weight="700" fill="#475569">IMAP 授权码（非登录密码）</text>
+                <rect x="38" y="178" width="444" height="28" rx="7" fill="#FFFFFF" stroke="#0071E3" stroke-width="2"/>
+                <text x="52" y="197" font-size="13" fill="#0F172A" font-family="SF Mono, Menlo, monospace">••••••••••••••••</text>
+                <text x="348" y="196" font-size="11" fill="#16A34A" font-weight="700">✓ 仅填 16 位授权码</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: 3-STEP WORKFLOW -->
+      <div class="guide-section" id="guide-workflow">
+        <div class="guide-section-header">
+          <h2 class="guide-section-title">⚡ 3 步完成发票提取与报销</h2>
+          <span class="guide-section-desc">自动去重 · XBRL/OFD 官方数据直读 · A4 排版直出</span>
+        </div>
+
+        <div class="guide-flow-grid">
+          <div class="guide-flow-card">
+            <span class="guide-flow-badge" style="background:var(--blue-soft);color:var(--blue);">STEP 01 · 扫描提取</span>
+            <div class="guide-flow-title">选日期范围，一键扫描邮箱</div>
+            <p class="guide-flow-desc">
+              进入「邮件提取中心」，填入 QQ 邮箱和 16 位授权码，选择「本月 / 上月 / 近 30 天」等<b>收件日期</b>范围（若发票是邮件延迟收到的，可适当放宽截止日期）。
+            </p>
+          </div>
+          <div class="guide-flow-card">
+            <span class="guide-flow-badge" style="background:var(--amber-soft);color:var(--amber);">STEP 02 · 核对修正</span>
+            <div class="guide-flow-title">对照原图检查「待核对」票据</div>
+            <p class="guide-flow-desc">
+              系统优先解析财政部 XBRL/OFD 结构化数据，几乎零误差。若遇到纯图片无 OFD 的疑难 PDF，会保留原件并标橙色<b>「待核对」</b>，点击卡片即可对照原图修正，汇总自动重算。
+            </p>
+          </div>
+          <div class="guide-flow-card">
+            <span class="guide-flow-badge" style="background:var(--green-soft);color:var(--green);">STEP 03 · 导出报销</span>
+            <div class="guide-flow-title">一键下载打印版 PDF 或直发财务</div>
+            <p class="guide-flow-desc">
+              在「导出与发送」页下载 <b>print.pdf</b>（高铁每页 8 张 2×4、机票每页 3 张 1×3 自动排版）、<b>ticket_summary.csv</b> 明细表、<b>tickets.zip</b> 套包，或直接邮件发送到财务邮箱。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: FAQ -->
+      <div class="guide-section" id="guide-faq">
+        <div class="guide-section-header">
+          <h2 class="guide-section-title">❓ 常见问题</h2>
+          <span class="guide-section-desc">遇到问题先点开这里排查</span>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>为什么查不到 1 个月以前的发票？</summary>
+            <div class="faq-body">
+              最常见原因是 QQ 邮箱默认的「收取选项」只同步<b>最近 30 天</b>的邮件。请登录电脑端 QQ 邮箱 → 设置 → 账号，在 POP3/IMAP/SMTP 区域下方将收取选项改为<b>「全部邮件」</b>并保存，然后重新提取即可。同时请注意本工具是按<b>邮件收件日期</b>而非乘车日期筛选。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>提示登录失败 / Authentication failed / Login failed 怎么办？</summary>
+            <div class="faq-body">
+              请依次核对：① 是否填成了 QQ 登录密码（必须填 16 位英文授权码）；② 邮箱地址是否完整（如 `123456@qq.com`）；③ 是否在手机或电脑上修改过 QQ 密码（改密会使旧授权码失效，需重新生成）；④ 是否关闭了 IMAP/SMTP 服务。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>支持哪些购票平台的电子发票和行程单？</summary>
+            <div class="faq-body">
+              全面支持 <b>12306</b>、<b>携程</b>、<b>航司直发</b>（国航/南航/东航/海航/川航/深航/厦航/吉祥/春秋等）、<b>航旅纵横</b>、<b>同程</b>、<b>飞猪</b>、<b>去哪儿</b>，并支持从 ZIP 压缩包、PDF 附件、内嵌 XBRL 及配对 OFD 中自动提取，按发票号去重。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>云端部署使用安全吗？别人能看到我的发票或授权码吗？</summary>
+            <div class="faq-body">
+              云端模式下：① 必须使用管理员开通的账号密码登录；② 服务端<b>不会将你的 QQ 邮箱授权码保存到服务器磁盘</b>，仅在当次请求内通过 SSL 加密直连 QQ 邮箱；③ 若勾选“记住”，仅保存在你自己的浏览器 `localStorage` 中，可随时一键清除；④ 每个账号的提取记录按独立目录隔离，互不可见；⑤ 默认 24 小时自动清理历史文件，也可随时点击左侧「清空」立即销毁。
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>为什么云端版没有「Foxmail 本地直读」和「打开 Finder」？</summary>
+            <div class="faq-body">
+              这两个功能依赖用户个人 Mac 电脑上的本地目录与桌面系统命令，云服务器无法访问你本机硬盘上的 Foxmail 数据，也不能在你的电脑上弹出 Finder。云端版已自动隐藏这两个按钮，所有发票请通过「QQ 邮箱 IMAP」提取，并通过网页一键下载 ZIP / PDF / CSV 或邮件发送。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMIN USER MANAGEMENT -->
+    <section class="view" id="view-admin">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">账号管理后台</h1>
+          <p class="page-subtitle">仅管理员可见 · 创建与管理可登录系统的普通账号</p>
+        </div>
+        <span class="pill pill-purple" id="adminUserCountBadge">共 1 个账号</span>
+      </div>
+
+      <div class="fetch-layout">
+        <div class="panel-card">
+          <div style="font-size:15px;font-weight:700;margin-bottom:16px;">新增普通登录账号</div>
+          <div class="form-group">
+            <label class="form-label">用户名</label>
+            <input class="form-input" id="newUserUsername" type="text" placeholder="如 zhangsan（字母/数字/下划线，2-32位）" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label">登录密码</label>
+              <button type="button" class="inline-link-btn" onclick="genRandomPass()">🎲 随机生成密码</button>
+            </div>
+            <input class="form-input" id="newUserPassword" type="text" placeholder="至少 4 位登录密码" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">备注（可选）</label>
+            <input class="form-input" id="newUserNote" type="text" placeholder="如 财务部 - 张三" autocomplete="off" />
+          </div>
+          <button type="button" class="btn-primary-cta" style="padding:12px;font-size:14.5px;" onclick="createRegularUser()">
+            创建普通账号
+          </button>
+
+          <div id="createdUserBanner" style="display:none;margin-top:16px;padding:13px 15px;border-radius:12px;background:var(--green-soft);border:1px solid rgba(22,163,74,0.25);color:#14532D;font-size:13px;line-height:1.6;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">
+              <b>✓ 普通账号创建成功</b>
+              <button type="button" class="inline-link-btn" style="color:#15803D;" onclick="copyCreatedCreds()">📋 复制账号密码</button>
+            </div>
+            <div id="createdUserText" style="font-family:var(--font-mono);font-size:12.5px;"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="padding:0;overflow:hidden;">
+          <div style="padding:20px 24px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:15px;font-weight:700;">已开通账号列表</span>
+            <button type="button" class="btn-soft" style="padding:5px 11px;font-size:12px;" onclick="loadAdminUsers()">刷新</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>用户名</th>
+                  <th>角色</th>
+                  <th>备注</th>
+                  <th>创建时间</th>
+                  <th style="text-align:right;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTbody">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-tertiary);padding:28px;">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+</div>
+
+<!-- Username & Password Login Overlay -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="auth-icon">🔐</div>
+    <div class="auth-title">车票管家 · 账号登录</div>
+    <div class="auth-sub">请输入管理员分配的账号与密码登录系统</div>
+    <div style="display:flex;flex-direction:column;gap:10px;text-align:left;">
+      <input class="form-input" id="authUsernameInput" type="text" placeholder="用户名" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('authPasswordInput').focus()" />
+      <input class="form-input" id="authPasswordInput" type="password" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitAuthLogin()" />
+    </div>
+    <div class="auth-error" id="authErrorMsg"></div>
+    <button class="btn-primary-cta" style="margin-top:6px;padding:12px;" onclick="submitAuthLogin()">登录</button>
+    <button type="button" class="inline-link-btn" style="margin-top:14px;" onclick="viewGuideWhileLocked()">先查看 QQ 授权码获取教程 →</button>
+  </div>
 </div>
 
 <!-- Preview & Edit Modal -->
@@ -1480,6 +2339,17 @@ tbody tr:last-child td { border-bottom: none; }
 <div class="toast" id="toast"></div>
 
 <script>
+const APP_BASE = window.location.pathname
+  .replace(/\/guide\/?$/, '/')
+  .replace(/\/index\.html$/, '/')
+  .replace(/\/?$/, '/');
+
+function appUrl(rel) {
+  return APP_BASE + String(rel || '').replace(/^\/+/, '');
+}
+
+const BROWSER_CREDS_KEY = 'qmail_ticket_browser_creds';
+
 const state = {
   tasks: [],
   currentTask: null,
@@ -1487,6 +2357,15 @@ const state = {
   displayMode: 'cards',
   source: 'imap',
   editingIdx: -1,
+  meta: {
+    mode: 'local',
+    features: { foxmail: true, openFolder: true, serverConfigPersistence: true },
+    authRequired: true,
+    authenticated: false,
+    user: null,
+    retentionHours: 0,
+  },
+  lastCreatedUser: null,
 };
 
 const SOURCE_LABELS = {
@@ -1520,11 +2399,30 @@ function setLoading(show, title = '正在扫描邮箱并解析发票...', sub = 
 }
 
 function switchView(name) {
+  if (state.meta.authRequired && !state.meta.authenticated && name !== 'guide') {
+    openAuthOverlay('请先登录');
+    return;
+  }
+  if (name === 'admin' && (!state.meta.user || state.meta.user.role !== 'admin')) {
+    showToast('仅管理员可访问账号管理后台');
+    return;
+  }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(`view-${name}`).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.view === name);
   });
+  if (name === 'admin') {
+    loadAdminUsers();
+  }
+}
+
+function onGuidePrimaryCta() {
+  if (state.meta.authRequired && !state.meta.authenticated) {
+    openAuthOverlay('');
+    return;
+  }
+  switchView('fetch');
 }
 
 function setSource(src) {
@@ -1568,32 +2466,357 @@ function setDisplayMode(mode) {
   renderTickets();
 }
 
-async function init() {
-  applyDatePreset('last30');
+function scrollGuide(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function viewGuideWhileLocked() {
+  document.getElementById('authOverlay').classList.remove('open');
+  switchView('guide');
+}
+
+function openAuthOverlay(msg = '') {
+  document.getElementById('authErrorMsg').textContent = msg;
+  document.getElementById('authOverlay').classList.add('open');
+  setTimeout(() => {
+    const u = document.getElementById('authUsernameInput');
+    const p = document.getElementById('authPasswordInput');
+    if (u && !u.value.trim()) u.focus();
+    else p?.focus();
+  }, 60);
+}
+
+async function submitAuthLogin() {
+  const username = (document.getElementById('authUsernameInput').value || '').trim();
+  const password = document.getElementById('authPasswordInput').value || '';
+  if (!username || !password) {
+    document.getElementById('authErrorMsg').textContent = '请输入用户名和密码';
+    return;
+  }
   try {
-    const cfg = await fetch('/api/config').then(r => r.json());
-    if (cfg.email) {
-      document.getElementById('fetchEmail').value = cfg.email;
-      document.getElementById('sendFromEmail').value = cfg.email;
-      document.getElementById('sendToEmail').value = cfg.email;
+    const res = await fetch(appUrl('api/auth/login'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      document.getElementById('authErrorMsg').textContent = data.error || '用户名或密码错误';
+      return;
     }
-    if (cfg.code) {
-      document.getElementById('fetchCode').value = cfg.code;
-      document.getElementById('sendFromCode').value = cfg.code;
+    state.meta.authenticated = true;
+    state.meta.user = data.user || null;
+    document.getElementById('authPasswordInput').value = '';
+    document.getElementById('authErrorMsg').textContent = '';
+    document.getElementById('authOverlay').classList.remove('open');
+    applyMetaUI();
+    await loadSavedCreds();
+    await loadTasks(true);
+    const activeView = document.querySelector('.view.active')?.id;
+    if (activeView === 'view-guide') switchView('workspace');
+    showToast(`欢迎回来，${data.user?.username || username}`);
+  } catch (e) {
+    document.getElementById('authErrorMsg').textContent = '网络请求失败：' + e.message;
+  }
+}
+
+async function logoutAuth() {
+  try {
+    await fetch(appUrl('api/auth/logout'), { method: 'POST' });
+  } catch (e) {}
+  state.meta.authenticated = false;
+  state.meta.user = null;
+  state.currentTask = null;
+  state.tasks = [];
+  renderHistory();
+  renderWorkspace();
+  applyMetaUI();
+  switchView('guide');
+  openAuthOverlay('');
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function genRandomPass() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let out = '';
+  for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  document.getElementById('newUserPassword').value = out;
+}
+
+async function loadAdminUsers() {
+  const tbody = document.getElementById('adminUsersTbody');
+  if (!tbody) return;
+  try {
+    const res = await fetch(appUrl('api/admin/users'));
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
+    const data = await res.json();
+    if (!res.ok) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--red);padding:24px;">${escapeHtml(data.error || '加载失败')}</td></tr>`;
+      return;
     }
+    const users = data.users || [];
+    const badge = document.getElementById('adminUserCountBadge');
+    if (badge) badge.textContent = `共 ${users.length} 个账号`;
+    tbody.innerHTML = users.map(u => {
+      const isAdmin = u.role === 'admin';
+      return `
+        <tr style="cursor:default;">
+          <td style="font-family:var(--font-mono);font-weight:700;">${escapeHtml(u.username)}</td>
+          <td><span class="pill ${isAdmin ? 'pill-purple' : 'pill-blue'}">${isAdmin ? '管理员' : '普通用户'}</span></td>
+          <td style="color:var(--text-secondary);">${escapeHtml(u.note || '-')}</td>
+          <td style="color:var(--text-tertiary);font-size:12px;font-variant-numeric:tabular-nums;">${escapeHtml(u.createdAt || '-')}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            ${isAdmin
+              ? '<span style="font-size:12px;color:var(--text-tertiary);">默认保护</span>'
+              : `<button type="button" class="inline-link-btn" onclick="resetUserPassword('${escapeHtml(u.username)}')">改密</button>
+                 <button type="button" class="inline-link-btn" style="color:var(--red);" onclick="deleteRegularUser('${escapeHtml(u.username)}')">删除</button>`}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--red);padding:24px;">网络错误：${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+async function createRegularUser() {
+  const username = (document.getElementById('newUserUsername').value || '').trim();
+  const password = document.getElementById('newUserPassword').value || '';
+  const note = (document.getElementById('newUserNote').value || '').trim();
+  if (!username || !password) {
+    showToast('请填写用户名和登录密码');
+    return;
+  }
+  try {
+    const res = await fetch(appUrl('api/admin/users'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password, note }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showToast('创建失败：' + (data.error || '请检查输入'), 3200);
+      return;
+    }
+    state.lastCreatedUser = { username, password };
+    document.getElementById('createdUserText').textContent = `账号：${username}   密码：${password}`;
+    document.getElementById('createdUserBanner').style.display = 'block';
+    document.getElementById('newUserUsername').value = '';
+    document.getElementById('newUserPassword').value = '';
+    document.getElementById('newUserNote').value = '';
+    showToast(`已成功创建普通账号 ${username}`);
+    await loadAdminUsers();
+  } catch (e) {
+    showToast('创建失败：' + e.message);
+  }
+}
+
+function copyCreatedCreds() {
+  if (!state.lastCreatedUser) return;
+  const text = `车票管家登录账号：${state.lastCreatedUser.username}\n登录密码：${state.lastCreatedUser.password}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制账号和密码')).catch(() => showToast(text, 4000));
+  } else {
+    showToast(text, 4000);
+  }
+}
+
+async function resetUserPassword(username) {
+  const newPass = prompt(`为普通账号「${username}」设置新密码（至少 4 位）：`);
+  if (newPass === null) return;
+  if (newPass.length < 4) {
+    showToast('新密码长度至少为 4 位');
+    return;
+  }
+  try {
+    const res = await fetch(appUrl(`api/admin/users/${encodeURIComponent(username)}/password`), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: newPass }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '修改失败');
+    state.lastCreatedUser = { username, password: newPass };
+    document.getElementById('createdUserText').textContent = `账号：${username}   新密码：${newPass}`;
+    document.getElementById('createdUserBanner').style.display = 'block';
+    showToast(`已重置 ${username} 的登录密码`);
+  } catch (e) {
+    showToast('修改失败：' + e.message);
+  }
+}
+
+async function deleteRegularUser(username) {
+  if (!confirm(`确定删除普通账号「${username}」？删除后该账号将无法继续登录。`)) return;
+  try {
+    const res = await fetch(appUrl(`api/admin/users/${encodeURIComponent(username)}`), { method: 'DELETE' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '删除失败');
+    showToast(`已删除账号 ${username}`);
+    await loadAdminUsers();
+  } catch (e) {
+    showToast('删除失败：' + e.message);
+  }
+}
+
+function loadBrowserCreds() {
+  try {
+    const raw = localStorage.getItem(BROWSER_CREDS_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveBrowserCreds(email, code) {
+  try {
+    localStorage.setItem(BROWSER_CREDS_KEY, JSON.stringify({ email, code }));
+    const btn = document.getElementById('clearBrowserCredsBtn');
+    if (btn) btn.style.display = 'inline-block';
+  } catch (e) {}
+}
+
+function clearBrowserCreds() {
+  try { localStorage.removeItem(BROWSER_CREDS_KEY); } catch (e) {}
+  document.getElementById('fetchEmail').value = '';
+  document.getElementById('fetchCode').value = '';
+  document.getElementById('sendFromEmail').value = '';
+  document.getElementById('sendFromCode').value = '';
+  const btn = document.getElementById('clearBrowserCredsBtn');
+  if (btn) btn.style.display = 'none';
+  showToast('已清除当前浏览器保存的邮箱与授权码');
+}
+
+function fillCredInputs(email, code) {
+  if (email) {
+    document.getElementById('fetchEmail').value = email;
+    document.getElementById('sendFromEmail').value = email;
+    document.getElementById('sendToEmail').value = email;
+  }
+  if (code) {
+    document.getElementById('fetchCode').value = code;
+    document.getElementById('sendFromCode').value = code;
+  }
+}
+
+function applyMetaUI() {
+  const m = state.meta;
+  const isCloud = m.mode === 'cloud';
+
+  if (!m.features.foxmail) {
+    state.source = 'imap';
+    const foxBtn = document.getElementById('srcBtnFoxmail');
+    if (foxBtn) foxBtn.style.display = 'none';
+    const foxHint = document.getElementById('foxmailHint');
+    if (foxHint) foxHint.style.display = 'none';
+    const seg = document.getElementById('sourceSegmented');
+    if (seg) seg.style.gridTemplateColumns = '1fr';
+    const imapBtn = document.getElementById('srcBtnImap');
+    if (imapBtn) imapBtn.textContent = '📧 QQ 邮箱 IMAP（云端直连）';
+    document.getElementById('imapFields').style.display = 'block';
+  }
+
+  if (!m.features.openFolder) {
+    const kpiOpen = document.getElementById('btnOpenFolderKpi');
+    if (kpiOpen) kpiOpen.style.display = 'none';
+    const expOpen = document.getElementById('exportOpenFolderItem');
+    if (expOpen) expOpen.style.display = 'none';
+  }
+
+  const rememberText = document.getElementById('rememberText');
+  if (rememberText) {
+    rememberText.textContent = isCloud
+      ? '仅在当前浏览器记住邮箱与授权码（不上传服务器保存）'
+      : '记住邮箱与授权码（保存到本机）';
+  }
+
+  const dot = document.getElementById('configDot');
+  const txt = document.getElementById('configStatusText');
+  if (m.user && m.user.username) {
+    dot.classList.add('connected');
+    txt.textContent = m.user.role === 'admin' ? `${m.user.username} · 管理员` : m.user.username;
+  } else if (isCloud) {
+    dot.classList.add('connected');
+    txt.textContent = m.retentionHours > 0
+      ? `云端隔离 · ${m.retentionHours}h 自动清理`
+      : '云端模式 · 会话独立隔离';
+  } else {
+    dot.classList.remove('connected');
+    txt.textContent = '未配置 QQ 邮箱';
+  }
+
+  const navAdmin = document.getElementById('navAdminItem');
+  if (navAdmin) {
+    navAdmin.style.display = (m.authenticated && m.user && m.user.role === 'admin') ? 'flex' : 'none';
+  }
+
+  const guideCta = document.getElementById('guidePrimaryCta');
+  if (guideCta) {
+    guideCta.textContent = (m.authRequired && !m.authenticated) ? '返回登录 →' : '已准备好，去提取发票 →';
+  }
+
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.style.display = (m.authRequired && m.authenticated) ? 'inline-block' : 'none';
+  }
+}
+
+async function loadSavedCreds() {
+  if (state.meta.mode === 'cloud') {
+    const saved = loadBrowserCreds();
+    const clearBtn = document.getElementById('clearBrowserCredsBtn');
+    if (saved && saved.email) {
+      fillCredInputs(saved.email, saved.code || '');
+      if (clearBtn) clearBtn.style.display = 'inline-block';
+    } else if (clearBtn) {
+      clearBtn.style.display = 'none';
+    }
+    return;
+  }
+  try {
+    const cfg = await fetch(appUrl('api/config')).then(r => r.json());
+    if (cfg.email || cfg.code) fillCredInputs(cfg.email, cfg.code);
     if (cfg.hasSaved) {
       document.getElementById('configDot').classList.add('connected');
       document.getElementById('configStatusText').textContent = cfg.email;
     }
   } catch (e) {}
+}
 
-  await loadTasks(true);
+async function init() {
+  applyDatePreset('last30');
+  try {
+    const res = await fetch(appUrl('api/meta'));
+    if (res.ok) state.meta = await res.json();
+  } catch (e) {}
+
+  applyMetaUI();
+
+  const wantsGuide = /\/guide\/?$/.test(window.location.pathname) || window.location.hash === '#guide';
+  if (wantsGuide) {
+    switchView('guide');
+  }
+
+  if (state.meta.authRequired && !state.meta.authenticated) {
+    if (!wantsGuide) openAuthOverlay('');
+    return;
+  }
+
+  await loadSavedCreds();
+  await loadTasks(!wantsGuide);
 }
 
 async function loadTasks(selectFirst = false) {
   try {
-    const res = await fetch('/api/tasks').then(r => r.json());
-    state.tasks = res.tasks || [];
+    const res = await fetch(appUrl('api/tasks'));
+    if (res.status === 401) { openAuthOverlay('登录已过期，请重新登录'); return; }
+    const data = await res.json();
+    state.tasks = data.tasks || [];
     renderHistory();
     if (selectFirst && state.tasks.length > 0) {
       await selectTask(state.tasks[0].taskId);
@@ -1641,9 +2864,10 @@ function fmtSize(bytes) {
 }
 
 async function deleteHistoryTask(taskId) {
-  if (!confirm(`确定删除历史批次 #${taskId} 及其本地文件？此操作不可撤销。`)) return;
+  if (!confirm(`确定删除历史批次 #${taskId} 及其文件？此操作不可撤销。`)) return;
   try {
-    const res = await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+    const res = await fetch(appUrl(`api/tasks/${taskId}`), { method: 'DELETE' });
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '删除失败');
     if (state.currentTask && state.currentTask.taskId === taskId) {
@@ -1659,9 +2883,10 @@ async function deleteHistoryTask(taskId) {
 
 async function clearAllHistory() {
   if (!state.tasks.length) return;
-  if (!confirm(`确定清空全部 ${state.tasks.length} 个历史批次及 local_output 下的所有文件？此操作不可撤销。`)) return;
+  if (!confirm(`确定清空全部 ${state.tasks.length} 个历史批次及其所有文件？此操作不可撤销。`)) return;
   try {
-    const res = await fetch('/api/tasks/clear', { method: 'POST' });
+    const res = await fetch(appUrl('api/tasks/clear'), { method: 'POST' });
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '清空失败');
     state.currentTask = null;
@@ -1676,7 +2901,9 @@ async function clearAllHistory() {
 
 async function selectTask(taskId) {
   try {
-    const data = await fetch(`/api/tasks/${taskId}`).then(r => r.json());
+    const res = await fetch(appUrl(`api/tasks/${taskId}`));
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
+    const data = await res.json();
     state.currentTask = data;
     renderHistory();
     renderWorkspace();
@@ -1760,11 +2987,14 @@ function renderTickets() {
   const list = getFilteredTickets();
 
   if (!state.currentTask || !state.currentTask.tickets.length) {
+    const emptyDesc = state.meta.features.foxmail
+      ? '点击下方按钮连接 QQ 邮箱或直读本地 Foxmail，一键获取所有电子发票与行程单'
+      : '点击下方按钮连接 QQ 邮箱，一键获取所有电子发票与行程单（支持查看获取授权码图文教程）';
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">🎫</div>
         <div class="empty-title">还没有提取票据</div>
-        <div class="empty-desc">点击下方按钮连接 QQ 邮箱或直读本地 Foxmail，一键获取所有电子发票与行程单</div>
+        <div class="empty-desc">${emptyDesc}</div>
         <button class="btn-primary-cta" style="width:auto;display:inline-flex;padding:11px 22px;" onclick="switchView('fetch')">
           立即提取发票
         </button>
@@ -1886,27 +3116,38 @@ function renderTicketCard(t) {
 }
 
 async function startFetch() {
+  if (state.meta.authRequired && !state.meta.authenticated) {
+    openAuthOverlay('请先登录');
+    return;
+  }
+  const cleanCode = document.getElementById('fetchCode').value.replace(/\s+/g, '');
+  const rememberChecked = !!document.getElementById('rememberCreds')?.checked;
   const payload = {
     source: state.source,
     email: document.getElementById('fetchEmail').value.trim(),
-    code: document.getElementById('fetchCode').value.trim(),
+    code: cleanCode,
     startDate: document.getElementById('fetchStart').value,
     endDate: document.getElementById('fetchEnd').value,
-    remember: true,
+    remember: state.meta.mode === 'cloud' ? false : rememberChecked,
   };
 
   if (state.source === 'imap' && (!payload.email || !payload.code)) {
-    showToast('请先填写 QQ 邮箱和授权码');
+    showToast('请先填写 QQ 邮箱和 16 位授权码');
     return;
   }
 
   setLoading(true, state.source === 'foxmail' ? '正在扫描本机 Foxmail 邮件...' : '正在批量拉取邮箱发票...');
   try {
-    const res = await fetch('/api/fetch', {
+    const res = await fetch(appUrl('api/fetch'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    if (res.status === 401) {
+      setLoading(false);
+      openAuthOverlay('登录已过期，请重新登录');
+      return;
+    }
     const data = await res.json();
     setLoading(false);
 
@@ -1916,10 +3157,15 @@ async function startFetch() {
     }
 
     if (state.source === 'imap') {
-      document.getElementById('configDot').classList.add('connected');
-      document.getElementById('configStatusText').textContent = payload.email;
+      if (state.meta.mode === 'cloud') {
+        if (rememberChecked) saveBrowserCreds(payload.email, payload.code);
+      } else {
+        document.getElementById('configDot').classList.add('connected');
+        document.getElementById('configStatusText').textContent = payload.email;
+      }
       document.getElementById('sendFromEmail').value = payload.email;
       document.getElementById('sendFromCode').value = payload.code;
+      document.getElementById('fetchCode').value = payload.code;
     }
 
     if (!data.tickets || !data.tickets.length) {
@@ -1953,12 +3199,12 @@ function openModal(idx) {
 
   const tid = state.currentTask.taskId;
   const imgEl = document.getElementById('modalImg');
-  imgEl.src = t.jpgName ? `/output/${tid}/${encodeURIComponent(t.jpgName)}` : '';
+  imgEl.src = t.jpgName ? appUrl(`output/${tid}/${encodeURIComponent(t.jpgName)}`) : '';
   imgEl.style.display = t.jpgName ? 'block' : 'none';
 
   const pdfLink = document.getElementById('modalPdfLink');
   if (t.pdfName) {
-    pdfLink.href = `/output/${tid}/${encodeURIComponent(t.pdfName)}`;
+    pdfLink.href = appUrl(`output/${tid}/${encodeURIComponent(t.pdfName)}`);
     pdfLink.style.display = 'inline-flex';
   } else {
     pdfLink.style.display = 'none';
@@ -2002,11 +3248,12 @@ async function saveEditingTicket() {
   };
 
   try {
-    const res = await fetch(`/api/tasks/${tid}/tickets/${state.editingIdx}`, {
+    const res = await fetch(appUrl(`api/tasks/${tid}/tickets/${state.editingIdx}`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '保存失败');
     state.currentTask = data;
@@ -2031,7 +3278,8 @@ async function quickDelete(idx) {
   if (!confirm('确定从本次报销清单中移除这张票据？')) return;
   const tid = state.currentTask.taskId;
   try {
-    const res = await fetch(`/api/tasks/${tid}/tickets/${idx}`, { method: 'DELETE' });
+    const res = await fetch(appUrl(`api/tasks/${tid}/tickets/${idx}`), { method: 'DELETE' });
+    if (res.status === 401) { openAuthOverlay('请先登录'); return; }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '删除失败');
     state.currentTask = data;
@@ -2048,7 +3296,7 @@ function downloadFile(kind) {
     showToast('请先提取或选择一个批次');
     return;
   }
-  window.location.href = `/api/download/${state.currentTask.taskId}/${kind}`;
+  window.location.href = appUrl(`api/download/${state.currentTask.taskId}/${kind}`);
 }
 
 async function openFolder() {
@@ -2056,7 +3304,12 @@ async function openFolder() {
     showToast('请先提取或选择一个批次');
     return;
   }
-  await fetch(`/api/tasks/${state.currentTask.taskId}/open-folder`, { method: 'POST' });
+  const res = await fetch(appUrl(`api/tasks/${state.currentTask.taskId}/open-folder`), { method: 'POST' });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    showToast(data.error || '当前模式不支持打开本地文件夹');
+    return;
+  }
   showToast('已在 Finder 中打开导出目录');
 }
 
@@ -2068,7 +3321,7 @@ async function sendEmailNow() {
   const payload = {
     taskId: state.currentTask.taskId,
     email: document.getElementById('sendFromEmail').value.trim(),
-    code: document.getElementById('sendFromCode').value.trim(),
+    code: document.getElementById('sendFromCode').value.replace(/\s+/g, ''),
     toAddress: document.getElementById('sendToEmail').value.trim(),
   };
   if (!payload.email || !payload.code || !payload.toAddress) {
@@ -2077,11 +3330,16 @@ async function sendEmailNow() {
   }
   setLoading(true, '正在打包并发送邮件...', '附件包含高清 JPG、原件 PDF、CSV 汇总和 print.pdf');
   try {
-    const res = await fetch('/api/send-email', {
+    const res = await fetch(appUrl('api/send-email'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    if (res.status === 401) {
+      setLoading(false);
+      openAuthOverlay('请先登录');
+      return;
+    }
     const data = await res.json();
     setLoading(false);
     if (!res.ok || data.error) {
